@@ -1,9 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -11,6 +13,7 @@ import '../../../../core/widgets/pf_avatar.dart';
 import '../../../../core/widgets/pf_photo.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../map/domain/entities/map_post.dart';
+import '../bloc/post_detail_cubit.dart';
 import 'report_sheet.dart';
 
 /// Opens the post detail as a bottom sheet over the map.
@@ -26,7 +29,10 @@ Future<void> showPostDetailSheet(BuildContext context, MapPost post) {
         top: Radius.circular(AppSpacing.radiusSheet),
       ),
     ),
-    builder: (_) => PostDetailSheet(post: post),
+    builder: (_) => BlocProvider(
+      create: (_) => sl<PostDetailCubit>(param1: post),
+      child: PostDetailSheet(post: post),
+    ),
   );
 }
 
@@ -60,10 +66,6 @@ class _PostDetailSheetState extends State<PostDetailSheet>
     duration: AppMotion.entrance,
   )..forward();
 
-  // TODO(post-detail): persist coos and reports through a repository.
-  bool _cooed = false;
-  bool _reported = false;
-
   MapPost get _post => widget.post;
 
   @override
@@ -87,16 +89,27 @@ class _PostDetailSheetState extends State<PostDetailSheet>
     );
   }
 
+  void _snack(String message) =>
+      ScaffoldMessenger.maybeOf(context)
+          ?.showSnackBar(SnackBar(content: Text(message)));
+
+  Future<void> _coo() async {
+    unawaited(HapticFeedback.lightImpact());
+    final saved = await context.read<PostDetailCubit>().toggleCoo();
+    if (!saved && mounted) {
+      _snack(AppLocalizations.of(context)!.postDetailActionError);
+    }
+  }
+
   Future<void> _report() async {
+    final cubit = context.read<PostDetailCubit>();
     final reason = await showReportSheet(context);
     if (reason == null || !mounted) return;
     unawaited(HapticFeedback.mediumImpact());
-    setState(() => _reported = true);
-    ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-      SnackBar(
-        content: Text(AppLocalizations.of(context)!.postDetailReportThanks),
-      ),
-    );
+    final saved = await cubit.report();
+    if (!mounted) return;
+    final l10n = AppLocalizations.of(context)!;
+    _snack(saved ? l10n.postDetailReportThanks : l10n.postDetailActionError);
   }
 
   String _ago(AppLocalizations l10n) {
@@ -117,7 +130,10 @@ class _PostDetailSheetState extends State<PostDetailSheet>
     final text = Theme.of(context).textTheme;
     final bottom = MediaQuery.paddingOf(context).bottom;
     final left = _post.timeLeft();
-    final reports = _post.reports + (_reported ? 1 : 0);
+    final detail = context.watch<PostDetailCubit>().state;
+    final reports = detail.reports;
+    // The server only takes coos and reports on others' posts still on the map.
+    final canAct = !_post.mine && left > Duration.zero;
     return Padding(
       padding: EdgeInsets.fromLTRB(
         AppSpacing.roomy,
@@ -267,15 +283,12 @@ class _PostDetailSheetState extends State<PostDetailSheet>
             children: [
               Expanded(
                 child: _CooButton(
-                  label: l10n.postDetailCoo(_post.coos + (_cooed ? 1 : 0)),
-                  active: _cooed,
-                  onTap: () {
-                    unawaited(HapticFeedback.lightImpact());
-                    setState(() => _cooed = !_cooed);
-                  },
+                  label: l10n.postDetailCoo(detail.coos),
+                  active: detail.cooed,
+                  onTap: canAct ? _coo : null,
                 ),
               ),
-              if (!_post.mine) ...[
+              if (canAct) ...[
                 const SizedBox(width: AppSpacing.snug),
                 AnimatedSwitcher(
                   duration: AppMotion.medium,
@@ -287,7 +300,7 @@ class _PostDetailSheetState extends State<PostDetailSheet>
                       child: child,
                     ),
                   ),
-                  child: _reported
+                  child: detail.reported
                       ? _ReportedPill(
                           key: const ValueKey('reported'),
                           label: l10n.postDetailReported,
@@ -337,7 +350,9 @@ class const _PhotoBadge({
 class const _CooButton({
   required final String label,
   required final bool active,
-  required final VoidCallback onTap,
+
+  /// Null on posts that cannot be cooed.
+  required final VoidCallback? onTap,
 }) extends StatefulWidget {
   @override
   State<_CooButton> createState() => _CooButtonState();

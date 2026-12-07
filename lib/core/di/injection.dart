@@ -20,6 +20,7 @@ import '../../features/map/data/datasources/region_data_source.dart';
 import '../../features/map/data/repositories/location_repository_impl.dart';
 import '../../features/map/data/repositories/region_repository_impl.dart';
 import '../../features/map/data/repositories/supabase_posts_repository.dart';
+import '../../features/map/domain/entities/map_post.dart';
 import '../../features/map/domain/repositories/location_repository.dart';
 import '../../features/map/domain/repositories/posts_repository.dart';
 import '../../features/map/domain/repositories/region_repository.dart';
@@ -29,6 +30,10 @@ import '../../features/post/data/datasources/post_remote_data_source.dart';
 import '../../features/post/data/repositories/post_repository_impl.dart';
 import '../../features/post/domain/repositories/post_repository.dart';
 import '../../features/post/presentation/bloc/post_cubit.dart';
+import '../../features/post_detail/data/datasources/post_detail_remote_data_source.dart';
+import '../../features/post_detail/data/repositories/supabase_post_detail_repository.dart';
+import '../../features/post_detail/domain/repositories/post_detail_repository.dart';
+import '../../features/post_detail/presentation/bloc/post_detail_cubit.dart';
 import '../../features/profile/data/datasources/profile_remote_data_source.dart';
 import '../../features/profile/data/repositories/supabase_profile_repository.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
@@ -97,14 +102,15 @@ Future<void> initDependencies() async {
   );
 
   // --- post_detail ---
-  // sl.registerLazySingleton<PostDetailRemoteDataSource>(
-  //   () => PostDetailRemoteDataSourceImpl(sl()),
-  // );
-  // sl.registerLazySingleton<PostDetailRepository>(
-  //   () => PostDetailRepositoryImpl(sl()),
-  // );
-  // sl.registerLazySingleton(() => LikePostUseCase(sl()));
-  // sl.registerFactory(() => PostDetailCubit(sl()));
+  sl.registerLazySingleton<PostDetailRemoteDataSource>(
+    () => SupabasePostDetailDataSource(sl()),
+  );
+  sl.registerLazySingleton<PostDetailRepository>(
+    () => SupabasePostDetailRepository(sl()),
+  );
+  sl.registerFactoryParam<PostDetailCubit, MapPost, void>(
+    (post, _) => PostDetailCubit(post: post, repository: sl(), changes: sl()),
+  );
 
   // --- pigeondex ---
   // Reads through the map's PostsRepository to share its signed-URL cache.

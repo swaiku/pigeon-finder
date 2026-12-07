@@ -2,10 +2,13 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/di/injection.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pf_avatar.dart';
@@ -17,6 +20,7 @@ import '../../../../core/widgets/pf_loading_indicator.dart';
 import '../../../../core/widgets/pf_photo.dart';
 import '../../../../core/widgets/pf_progress_bar.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../map/domain/entities/map_post.dart';
 import '../../../post_detail/presentation/widgets/post_detail_sheet.dart';
 import '../../domain/entities/profile.dart';
@@ -132,6 +136,16 @@ class const _Body({
                 filled: earned.contains(badge),
               ),
           ],
+        ),
+        const SizedBox(height: _sectionGap),
+        PfButton(
+          label: l10n.profileSignOut,
+          icon: Icons.logout,
+          variant: PfButtonVariant.outline,
+          onPressed: () async {
+            await sl<AuthRepository>().signOut();
+            if (context.mounted) context.go(AppRoutes.authWelcome);
+          },
         ),
       ],
     );

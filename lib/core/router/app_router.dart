@@ -75,7 +75,15 @@ final appRouter = GoRouter(
       ],
     ),
     StatefulShellRoute.indexedStack(
-      builder: (context, state, shell) => MainShell(navigationShell: shell),
+      // Shared by the map header (score, initial) and the profile page.
+      builder: (context, state, shell) => BlocProvider(
+        create: (_) {
+          final cubit = sl<ProfileCubit>();
+          unawaited(cubit.load());
+          return cubit;
+        },
+        child: MainShell(navigationShell: shell),
+      ),
       branches: [
         StatefulShellBranch(
           routes: [
@@ -116,14 +124,7 @@ final appRouter = GoRouter(
           routes: [
             GoRoute(
               path: AppRoutes.profile,
-              builder: (_, _) => BlocProvider(
-                create: (_) {
-                  final cubit = sl<ProfileCubit>();
-                  unawaited(cubit.load());
-                  return cubit;
-                },
-                child: const ProfilePage(),
-              ),
+              builder: (_, _) => const ProfilePage(),
             ),
           ],
         ),

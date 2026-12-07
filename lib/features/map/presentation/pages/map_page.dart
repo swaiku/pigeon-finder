@@ -16,6 +16,7 @@ import '../../../../core/widgets/pf_error_state.dart';
 import '../../../../core/widgets/pf_loading_indicator.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../post_detail/presentation/widgets/post_detail_sheet.dart';
+import '../../../profile/presentation/bloc/profile_cubit.dart';
 import '../../domain/entities/map_defaults.dart';
 import '../bloc/map_bloc.dart';
 import '../controllers/map_camera_animator.dart';
@@ -27,9 +28,6 @@ import '../widgets/osm_tile_layer.dart';
 
 const _captureBorderWidth = 2.0;
 const _captureFillAlpha = 0x22;
-
-/// Stand-in until the profile feature provides the real score.
-const _placeholderPoints = 1240;
 
 class const MapPage({super.key}) extends StatelessWidget {
   @override
@@ -179,23 +177,34 @@ class _MapViewState extends State<_MapView>
             top: top + AppSpacing.sm,
             left: AppSpacing.cozy,
             right: AppSpacing.cozy,
-            child: BlocBuilder<MapBloc, MapState>(
-              buildWhen: (prev, curr) =>
-                  prev.regionName != curr.regionName ||
-                  prev.pigeonsInView != curr.pigeonsInView ||
-                  prev.userInView != curr.userInView ||
-                  prev.now != curr.now,
-              builder: (context, state) => MapHeader(
-                city: state.regionName ?? '…',
-                pigeonCount: state.pigeonsInView,
-                aroundYou: state.userInView,
-                // TODO(profile): read points/initial from the profile feature.
-                points: NumberFormat.decimalPattern(
-                  Localizations.localeOf(context).toString(),
-                ).format(_placeholderPoints),
-                initial: 'C',
-                onProfileTap: () => context.go(AppRoutes.profile),
-              ),
+            child: Builder(
+              builder: (context) {
+                final profile = context.select(
+                  (ProfileCubit c) => c.state.profile,
+                );
+                return BlocBuilder<MapBloc, MapState>(
+                  buildWhen: (prev, curr) =>
+                      prev.regionName != curr.regionName ||
+                      prev.pigeonsInView != curr.pigeonsInView ||
+                      prev.userInView != curr.userInView ||
+                      prev.now != curr.now,
+                  builder: (context, state) => MapHeader(
+                    city: state.regionName ?? '…',
+                    pigeonCount: state.pigeonsInView,
+                    aroundYou: state.userInView,
+                    points: profile == null
+                        ? '…'
+                        : NumberFormat.decimalPattern(
+                            Localizations.localeOf(context).toString(),
+                          ).format(profile.score),
+                    initial:
+                        profile?.username.characters.firstOrNull
+                            ?.toUpperCase() ??
+                        '',
+                    onProfileTap: () => context.go(AppRoutes.profile),
+                  ),
+                );
+              },
             ),
           ),
           BlocBuilder<MapBloc, MapState>(

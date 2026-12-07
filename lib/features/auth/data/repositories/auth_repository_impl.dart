@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/error/failures.dart';
@@ -27,6 +28,16 @@ class const AuthRepositoryImpl(final SupabaseAuthDataSource _dataSource)
   }) => _guard(
     () => _dataSource.saveProfile(pseudo, trainingConsent: trainingConsent),
   );
+
+  @override
+  Future<void> signOut() async {
+    try {
+      await _dataSource.signOut();
+    } on Exception catch (e) {
+      // The local session is already gone; the server one expires on its own.
+      debugPrint('Revoking the session failed: $e');
+    }
+  }
 
   /// The message reads "...you can only request this after 13 seconds."
   Duration _retryAfter(String message) {

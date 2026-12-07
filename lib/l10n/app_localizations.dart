@@ -356,6 +356,12 @@ abstract class AppLocalizations {
   /// **'Post a photo to start a streak!'**
   String get profileStreakNone;
 
+  /// No description provided for @profileSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get profileSignOut;
+
   /// No description provided for @profileOnMapTitle.
   ///
   /// In en, this message translates to:
@@ -475,6 +481,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reported'**
   String get postDetailReported;
+
+  /// No description provided for @postDetailActionError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save, check your connection.'**
+  String get postDetailActionError;
 
   /// No description provided for @postDetailReportThanks.
   ///
