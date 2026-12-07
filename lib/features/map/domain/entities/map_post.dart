@@ -18,6 +18,9 @@ class const MapPost({
   final int reports = 0,
   final bool mine = false,
 
+  /// Whether the user cooed this post.
+  final bool likedByMe = false,
+
   /// What the author wrote about the photo, if anything.
   final String? description,
 }) extends Equatable {
@@ -50,6 +53,7 @@ class const MapPost({
     coos,
     reports,
     mine,
+    likedByMe,
     description,
   ];
 }

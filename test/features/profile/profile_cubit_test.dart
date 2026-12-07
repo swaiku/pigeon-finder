@@ -18,6 +18,8 @@ import 'package:pigeon_finder/features/profile/presentation/bloc/profile_cubit.d
 import 'package:pigeon_finder/features/profile/presentation/pages/profile_page.dart';
 import 'package:pigeon_finder/l10n/app_localizations.dart';
 
+import '../../support/fake_profile_repository.dart';
+
 MapPost _post(
   String id,
   DateTime createdAt, {
@@ -56,25 +58,6 @@ class _FakePosts implements PostsRepository {
 }
 
 /// Returns [profile], or throws [failure] when set.
-class _FakeProfile implements ProfileRepository {
-  Profile profile = const Profile(username: 'grisou');
-  Failure? failure;
-  final uploaded = <String>[];
-
-  @override
-  Future<Profile> getProfile() async {
-    if (failure case final f?) throw f;
-    return profile;
-  }
-
-  @override
-  Future<String> setAvatar(File photo) async {
-    if (failure case final f?) throw f;
-    uploaded.add(photo.path);
-    return 'https://signed/avatar';
-  }
-}
-
 /// A cubit closed at the end of the test, which stops its refresh timer.
 ProfileCubit _cubit(
   ProfileRepository profile,
@@ -194,7 +177,7 @@ void main() {
   group('ProfileCubit', () {
     test('load shows the profile and posts', () async {
       final posts = [_post('a', DateTime(2026, 11, 23))];
-      final cubit = _cubit(_FakeProfile(), _FakePosts(posts));
+      final cubit = _cubit(FakeProfileRepository(), _FakePosts(posts));
 
       expect(await cubit.load(), isTrue);
 
@@ -205,7 +188,8 @@ void main() {
 
     test('a failed first load ends in failure, a failed refresh keeps the '
         'profile', () async {
-      final profile = _FakeProfile()..failure = const NetworkFailure('offline');
+      final profile = FakeProfileRepository()
+        ..failure = const NetworkFailure('offline');
       final cubit = _cubit(profile, _FakePosts(const []));
 
       expect(await cubit.load(), isFalse);
@@ -221,7 +205,7 @@ void main() {
     test('a new post elsewhere in the app reloads the profile', () async {
       final repo = _FakePosts(const []);
       final changes = PostsChanges();
-      final cubit = _cubit(_FakeProfile(), repo, changes: changes);
+      final cubit = _cubit(FakeProfileRepository(), repo, changes: changes);
       await cubit.load();
 
       repo.posts = [_post('new', DateTime(2026, 11, 23))];
@@ -233,7 +217,7 @@ void main() {
     });
 
     test('changeAvatar shows the new photo, and reports a failure', () async {
-      final profile = _FakeProfile();
+      final profile = FakeProfileRepository();
       final cubit = _cubit(profile, _FakePosts(const []));
       await cubit.load();
 
@@ -259,7 +243,7 @@ void main() {
     );
     // Not `_cubit`: its tear-down close never completes in a widget test.
     final cubit = ProfileCubit(
-      profile: _FakeProfile(),
+      profile: FakeProfileRepository(),
       posts: _FakePosts([fresh]),
     );
     await tester.pumpWidget(

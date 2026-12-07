@@ -1,3 +1,143 @@
+## v0.6.0 (07-12-2026)
+
+### ✨ Features
+
+- Save coos and reports from the post detail
+
+Coos show at once and roll back when the server rejects them; reports
+feed the 3-report moderation trigger. Own and expired posts no longer
+offer actions the RLS policies refuse. ([b8bc13d](https://github.com/swaiku/pigeon-finder/commit/b8bc13d911e29d2c4b9207b397a2f39f12263737))
+- Add sign-out and show the real score in the map header
+
+The profile cubit now lives above the tabs so the map header reads the
+user's my_score and initial instead of placeholders. ([e717387](https://github.com/swaiku/pigeon-finder/commit/e717387b54fd1f45f8d2522d2d9ffbf15f6171cf))
+- Send piaf telemetry and the not-a-pigeon feedback
+
+Each analysis queues a telemetry event; tapping a box marks a bird as not
+a pigeon and takes it out of the count. Publishing sends one feedback
+event per bird: other for the marked ones, the prediction otherwise, so
+the monitoring sees agreement too. Events follow piaf/contracts 1.0.0,
+wait in a queue on disk while offline and go to pigeon-api in batches
+with the shared app key (PIAF_API_KEY). ([8005220](https://github.com/swaiku/pigeon-finder/commit/8005220351db5422bdcb11a35167800fe649a12a))
+
+### 📝 Documentation
+
+- Tick the finished MVP items and document release signing ([0a08a99](https://github.com/swaiku/pigeon-finder/commit/0a08a99cb0d0a725704953939b6d88bbf500ccf0))
+
+### 📦 Build & Dependencies
+
+- Bump the gradle group in /android with 2 updates (#55)
+
+Bumps the gradle group in /android with 2 updates: com.android.application and [gradle-wrapper](https://github.com/gradle/gradle).
+
+
+Updates `com.android.application` from 9.5.1 to 9.5.3
+
+Updates `gradle-wrapper` from 9.9.1 to 9.9.2
+- [Release notes](https://github.com/gradle/gradle/releases)
+- [Commits](https://github.com/gradle/gradle/compare/v9.9.1...v9.9.2)
+
+---
+updated-dependencies:
+- dependency-name: com.android.application
+  dependency-version: 9.5.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: gradle
+- dependency-name: gradle-wrapper
+  dependency-version: 9.9.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: gradle
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> ([5f9ddfa](https://github.com/swaiku/pigeon-finder/commit/5f9ddfae7a01351722db811d6e0c0d86c3a01b6d))
+- Bump gradle-wrapper in /android in the gradle group (#56)
+
+Bumps the gradle group in /android with 1 update: [gradle-wrapper](https://github.com/gradle/gradle).
+
+
+Updates `gradle-wrapper` from 9.9.2 to 9.9.3
+- [Release notes](https://github.com/gradle/gradle/releases)
+- [Commits](https://github.com/gradle/gradle/compare/v9.9.2...v9.9.3)
+
+---
+updated-dependencies:
+- dependency-name: gradle-wrapper
+  dependency-version: 9.9.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: gradle
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> ([8fe63b3](https://github.com/swaiku/pigeon-finder/commit/8fe63b34abd12b87ecb2404bd892623945b85baf))
+- Bump the pub-minor-patch group with 5 updates (#57)
+
+Bumps the pub-minor-patch group with 5 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [bloc_concurrency](https://github.com/felangel/bloc/tree/master/packages) | `0.3.0` | `0.3.1` |
+| [bloc_test](https://github.com/felangel/bloc/tree/master/packages) | `10.0.0` | `10.0.1` |
+| [flutter_bloc](https://github.com/felangel/bloc/tree/master/packages) | `9.1.1` | `9.1.2` |
+| [go_router](https://github.com/flutter/packages/tree/main/packages) | `18.1.4` | `18.1.5` |
+| [material_ui](https://github.com/flutter/packages/tree/main/packages) | `1.11.1` | `1.12.0` |
+
+
+Updates `bloc_concurrency` from 0.3.0 to 0.3.1
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/bloc_concurrency-v0.3.1/packages)
+
+Updates `bloc_test` from 10.0.0 to 10.0.1
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/bloc_test-v10.0.1/packages)
+
+Updates `flutter_bloc` from 9.1.1 to 9.1.2
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/flutter_bloc-v9.1.2/packages)
+
+Updates `go_router` from 18.1.4 to 18.1.5
+- [Release notes](https://github.com/flutter/packages/releases)
+- [Commits](https://github.com/flutter/packages/commits/go_router-v18.1.5/packages)
+
+Updates `material_ui` from 1.11.1 to 1.12.0
+- [Release notes](https://github.com/flutter/packages/releases)
+- [Commits](https://github.com/flutter/packages/commits/material_ui-v1.12.0/packages)
+
+---
+updated-dependencies:
+- dependency-name: bloc_concurrency
+  dependency-version: 0.3.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: bloc_test
+  dependency-version: 10.0.1
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: flutter_bloc
+  dependency-version: 9.1.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: go_router
+  dependency-version: 18.1.5
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: material_ui
+  dependency-version: 1.12.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> ([3700043](https://github.com/swaiku/pigeon-finder/commit/370004393ec420dadea70464b4c08263bd20aa5d))
+
 ## v0.5.0 (24-11-2026)
 
 ### ♻️ Refactoring

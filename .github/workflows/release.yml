@@ -85,15 +85,19 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           PIAF_API_URL: ${{ vars.PIAF_API_URL }}
+          PIAF_API_KEY: ${{ secrets.PIAF_API_KEY }}
         run: |
           # The APK has no models: without the API it could never count pigeons.
           : "${PIAF_API_URL:?Set the PIAF_API_URL repository variable}"
+          # Without the key, the release would send no telemetry or feedback.
+          : "${PIAF_API_KEY:?Set the PIAF_API_KEY repository secret}"
           flutter pub get
           flutter build apk --release \
             --build-number=${{ github.run_number }} \
             --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
             --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
-            --dart-define=PIAF_API_URL="$PIAF_API_URL"
+            --dart-define=PIAF_API_URL="$PIAF_API_URL" \
+            --dart-define=PIAF_API_KEY="$PIAF_API_KEY"
           cp build/app/outputs/flutter-apk/app-release.apk \
             "pigeon_finder-${{ steps.version.outputs.tag }}.apk"
 

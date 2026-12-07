@@ -43,6 +43,7 @@
   "profileStreakDays": "{count} j",
   "profileStreakExpires": "Ta série expire dans {hours} h {minutes} min. Poste une photo pour la garder !",
   "profileStreakNone": "Poste une photo pour lancer ta série !",
+  "profileSignOut": "Se déconnecter",
   "profileOnMapTitle": "Sur la carte en ce moment",
   "profileExpiresIn": "expire dans {hours} h",
   "profileBadgesTitle": "Badges",
@@ -66,6 +67,7 @@
   "@postDetailCoo": {"placeholders": {"count": {"type": "int"}}},
   "postDetailReport": "Signaler",
   "postDetailReported": "Signalé",
+  "postDetailActionError": "Échec de l'envoi, vérifie ta connexion.",
   "postDetailReportThanks": "Merci ! Signalement envoyé",
   "reportTitle": "Qu'est-ce qui cloche ?",
   "reportSubtitle": "À 3 signalements, l'IA revérifie et la photo peut disparaître. Un signalement juste te rapporte +2 pts.",
@@ -140,5 +142,7 @@
   "speciesCollaredDove": "Tourterelle turque",
   "speciesOther": "Autre oiseau",
   "speciesUncertain": "Incertain",
-  "speciesUncertainHint": "Incertain · espèce à confirmer"
+  "speciesUncertainHint": "Incertain · espèce à confirmer",
+  "analysisNotPigeon": "Pas un pigeon",
+  "analysisNotPigeonHint": "Touche un oiseau qui n'est pas un pigeon pour le retirer."
 }

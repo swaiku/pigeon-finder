@@ -20,9 +20,15 @@ final class const PostState({
   final PostError? error,
   final AnalysisStatus analysis = AnalysisStatus.none,
   final DetectionResult? detection,
+
+  /// Birds the user marked as not a pigeon (indices in `detection.birds`).
+  final Set<int> notPigeons = const {},
 }) extends Equatable {
   /// Whether a publish is running.
   bool get isBusy => status == PostStatus.publishing;
+
+  /// Pigeons left once the user's marks are taken out.
+  int get pigeonCount => (detection?.count ?? 0) - notPigeons.length;
 
   PostState copyWith({
     PostStatus? status,
@@ -30,14 +36,23 @@ final class const PostState({
     PostError? Function()? error,
     AnalysisStatus? analysis,
     DetectionResult? Function()? detection,
+    Set<int>? notPigeons,
   }) => PostState(
     status: status ?? this.status,
     position: position ?? this.position,
     error: error != null ? error() : this.error,
     analysis: analysis ?? this.analysis,
     detection: detection != null ? detection() : this.detection,
+    notPigeons: notPigeons ?? this.notPigeons,
   );
 
   @override
-  List<Object?> get props => [status, position, error, analysis, detection];
+  List<Object?> get props => [
+    status,
+    position,
+    error,
+    analysis,
+    detection,
+    notPigeons,
+  ];
 }

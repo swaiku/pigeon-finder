@@ -506,7 +506,14 @@ class const _ReviewView({
                       borderRadius: BorderRadius.circular(
                         AppSpacing.radiusPanel,
                       ),
-                      child: DetectionPhoto(path: photo.path, result: result),
+                      child: DetectionPhoto(
+                        path: photo.path,
+                        result: result,
+                        notPigeons: state.notPigeons,
+                        onTapBird: found && !busy
+                            ? context.read<PostCubit>().toggleNotPigeon
+                            : null,
+                      ),
                     ),
                   ),
                   const SizedBox(height: AppSpacing.lg),
@@ -531,7 +538,7 @@ class const _ReviewView({
                       hint(l10n.analysisNoneHint),
                     ],
                     AnalysisStatus.done => [
-                      _Summary(result: result!),
+                      _Summary(result: result!, notPigeons: state.notPigeons),
                       const SizedBox(height: AppSpacing.md),
                       PfTextField(
                         controller: description,
@@ -587,7 +594,9 @@ class const _ReviewView({
                           child: PfButton(
                             label: l10n.postPublish,
                             icon: Icons.send_rounded,
-                            onPressed: busy || !found ? null : onPublish,
+                            onPressed: busy || state.pigeonCount == 0
+                                ? null
+                                : onPublish,
                           ),
                         ),
                       ],
@@ -633,20 +642,30 @@ class const _ReviewView({
       };
 }
 
-/// The count, the most confident species, and how many birds of each.
-class const _Summary({required final DetectionResult result})
-    extends StatelessWidget {
+/// The count, the most confident species, and how many birds of each,
+/// without the birds the user marked as not pigeons.
+class const _Summary({
+  required final DetectionResult result,
+  required final Set<int> notPigeons,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
-    final named = result.birds.where((b) => !b.abstained).toList();
+    final kept = [
+      for (final (i, b) in result.birds.indexed)
+        if (!notPigeons.contains(i)) b,
+    ];
+    final named = kept.where((b) => !b.abstained).toList();
     final counts = <String, int>{};
-    for (final b in result.birds) {
+    for (final b in kept) {
       final name = b.abstained
           ? l10n.speciesUncertainHint
           : speciesName(l10n, b.species);
       counts[name] = (counts[name] ?? 0) + 1;
+    }
+    if (notPigeons.isNotEmpty) {
+      counts[l10n.analysisNotPigeon] = notPigeons.length;
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -664,7 +683,7 @@ class const _Summary({required final DetectionResult result})
           ),
         const SizedBox(height: AppSpacing.sm),
         Text(
-          l10n.analysisCount(result.count),
+          l10n.analysisCount(kept.length),
           style: textTheme.headlineSmall?.copyWith(color: AppColors.night),
         ),
         const SizedBox(height: AppSpacing.md),
@@ -692,7 +711,9 @@ class const _Summary({required final DetectionResult result})
                       Text(
                         '×$n',
                         style: textTheme.titleSmall?.copyWith(
-                          color: name == l10n.speciesUncertainHint
+                          color: name == l10n.analysisNotPigeon
+                              ? AppColors.pin
+                              : name == l10n.speciesUncertainHint
                               ? AppColors.onWarningContainer
                               : AppColors.iridescent,
                         ),
@@ -702,6 +723,11 @@ class const _Summary({required final DetectionResult result})
                 ),
             ],
           ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l10n.analysisNotPigeonHint,
+          style: textTheme.labelMedium?.copyWith(color: AppColors.mist),
         ),
       ],
     );

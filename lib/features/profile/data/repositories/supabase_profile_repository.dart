@@ -21,6 +21,7 @@ class const SupabaseProfileRepository(final ProfileRemoteDataSource _dataSource)
           ? null
           : await _dataSource.signUrl(avatarPath),
       likesGiven: await _dataSource.likesGiven(),
+      score: await _dataSource.score(),
     );
   });
 

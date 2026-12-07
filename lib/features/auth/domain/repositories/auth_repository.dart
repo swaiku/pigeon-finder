@@ -16,4 +16,7 @@ abstract interface class AuthRepository {
     required String pseudo,
     required bool trainingConsent,
   });
+
+  /// Ends the session on this device, even when the server can't be reached.
+  Future<void> signOut();
 }

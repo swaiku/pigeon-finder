@@ -44,4 +44,7 @@ class FakeAuthRepository implements AuthRepository {
     savedConsent = trainingConsent;
     hasProfile = true;
   }
+
+  @override
+  Future<void> signOut() async => isSignedIn = false;
 }

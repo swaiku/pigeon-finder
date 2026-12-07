@@ -14,6 +14,9 @@ abstract interface class ProfileRemoteDataSource {
   /// Number of posts the user liked.
   Future<int> likesGiven();
 
+  /// The `my_score` RPC, the score the ranking uses.
+  Future<int> score();
+
   /// Uploads [file] as a new avatar and returns its path in the bucket.
   Future<String> uploadAvatar(File file);
 
@@ -46,6 +49,9 @@ class const SupabaseProfileDataSource(final SupabaseClient _client)
   // The likes_select policy only returns the user's own likes.
   @override
   Future<int> likesGiven() => _client.from('likes').count(CountOption.exact);
+
+  @override
+  Future<int> score() async => (await _client.rpc<num>('my_score')).toInt();
 
   /// At the root of the user's folder, where the storage policies and
   /// delete-account expect it.

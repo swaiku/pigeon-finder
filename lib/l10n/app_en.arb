@@ -52,6 +52,7 @@
   "profileStreakExpires": "Your streak ends in {hours} h {minutes} min. Post a photo to keep it going!",
   "@profileStreakExpires": {"placeholders": {"hours": {"type": "int"}, "minutes": {"type": "int"}}},
   "profileStreakNone": "Post a photo to start a streak!",
+  "profileSignOut": "Sign out",
   "profileOnMapTitle": "On the map right now",
   "profileExpiresIn": "expires in {hours} h",
   "@profileExpiresIn": {"placeholders": {"hours": {"type": "int"}}},
@@ -82,6 +83,7 @@
   "@postDetailCoo": {"placeholders": {"count": {"type": "int"}}},
   "postDetailReport": "Report",
   "postDetailReported": "Reported",
+  "postDetailActionError": "Couldn't save, check your connection.",
   "postDetailReportThanks": "Thanks! Report sent",
   "reportTitle": "What's wrong?",
   "reportSubtitle": "At 3 reports, the AI double-checks and the photo may disappear. A valid report earns you +2 pts.",
@@ -158,5 +160,7 @@
   "speciesCollaredDove": "Collared dove",
   "speciesOther": "Other bird",
   "speciesUncertain": "Uncertain",
-  "speciesUncertainHint": "Uncertain · species to confirm"
+  "speciesUncertainHint": "Uncertain · species to confirm",
+  "analysisNotPigeon": "Not a pigeon",
+  "analysisNotPigeonHint": "Tap a bird that is not a pigeon to take it out."
 }

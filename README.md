@@ -94,20 +94,25 @@ Built for the *Advanced Mobile Applications* course (MSE Data Science, 26-27).
 
 MVP:
 
-* [ ] Authentication (sign up, login, logout)
-* [ ] Map of the last 24 hours of photos, centered on your position, with a
+* [x] Authentication (sign up, login, logout)
+* [x] Map of the last 24 hours of photos, centered on your position, with a
   remaining-time ring on each pin
-* [ ] Camera with viewfinder, description and automatic GPS position
-* [ ] Photo detail: author, time, description, likes, "not a pigeon" report
-* [ ] Points (on publication, per like, penalty if invalidated)
-* [ ] Community moderation and 24 h expiration
-* [ ] Pigeondex (validated photos by month) and profile (photos, likes, total score)
-* [ ] French and English
-* [ ] Clear error messages (camera/GPS permission denied, no network, upload failure)
+* [x] Camera with viewfinder, description and automatic GPS position
+* [x] Photo detail: author, time, description, likes, "not a pigeon" report
+* [x] Points (on publication, per like, penalty if invalidated)
+* [x] Community moderation and 24 h expiration
+* [x] Pigeondex (validated photos by month) and profile (photos, likes, total score)
+* [x] French and English
+* [x] Clear error messages (camera/GPS permission denied, no network, upload failure)
 
-Extensions, if time allows: rankings by district/city/world, levels and badges,
-on-device AI verification (TensorFlow Lite), proximity notifications, dark mode,
-Flutter Web.
+Extensions:
+
+* [x] Rankings around you, by city, by country and worldwide
+* [x] Levels and badges
+* [x] On-device AI that counts and names the pigeons (TensorFlow Lite)
+* [ ] Proximity notifications
+* [ ] Dark mode
+* [ ] Flutter Web
 
 Out of scope: chat, friends, dedicated moderators, monetization.
 
@@ -220,13 +225,19 @@ app downloads the latest release from pigeon-api at start (`GET
 /models/latest`), checks every SHA-256 and keeps it in its own storage.
 Without any release, the photo review shows an analysis error.
 
+With `PIAF_API_KEY` set too, each analysis sends an anonymous telemetry event
+to pigeon-api, and publishing sends one feedback event per bird: agreement, or
+"not a pigeon" for the birds the user tapped out (`piaf/contracts`). Events wait
+in a queue on the phone while it is offline.
+
 Supabase credentials are injected at build time and never committed:
 
 ```sh
 flutter run \
   --dart-define=SUPABASE_URL=https://<project>.supabase.co \
   --dart-define=SUPABASE_ANON_KEY=<anon-key> \
-  --dart-define=PIAF_API_URL=https://<host>/api
+  --dart-define=PIAF_API_URL=https://<host>/api \
+  --dart-define=PIAF_API_KEY=<api-key>
 ```
 
 Checks:
@@ -308,10 +319,14 @@ build of the push). Dependabot opens weekly dependency PRs against `develop`
    has no tag yet, it builds the release APK, creates the `vX.Y.Z` tag and
    publishes a GitHub Release with the generated notes and the APK attached.
 
-Required repository secrets: `SUPABASE_URL` and `SUPABASE_ANON_KEY`.
+Required repository secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`
+(the release APK is signed with this stable key, so updates install over the
+previous version), and `PIAF_API_KEY`. Required repository variable:
+`PIAF_API_URL`.
 
-> The release APK is currently signed with the debug key. Configure a proper
-> signing config before publishing to a store.
+Local release builds without `android/app/upload-keystore.jks` fall back to
+the debug key.
 
 ### CI/CD overview
 
