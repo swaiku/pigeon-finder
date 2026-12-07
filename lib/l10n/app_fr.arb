@@ -142,5 +142,7 @@
   "speciesCollaredDove": "Tourterelle turque",
   "speciesOther": "Autre oiseau",
   "speciesUncertain": "Incertain",
-  "speciesUncertainHint": "Incertain · espèce à confirmer"
+  "speciesUncertainHint": "Incertain · espèce à confirmer",
+  "analysisNotPigeon": "Pas un pigeon",
+  "analysisNotPigeonHint": "Touche un oiseau qui n'est pas un pigeon pour le retirer."
 }

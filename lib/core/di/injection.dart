@@ -42,6 +42,8 @@ import '../../features/ranking/data/datasources/ranking_remote_data_source.dart'
 import '../../features/ranking/data/repositories/supabase_ranking_repository.dart';
 import '../../features/ranking/domain/repositories/ranking_repository.dart';
 import '../../features/ranking/presentation/bloc/ranking_cubit.dart';
+import '../../features/telemetry/data/repositories/api_telemetry_repository.dart';
+import '../../features/telemetry/domain/repositories/telemetry_repository.dart';
 import '../config/env.dart';
 import '../events/posts_changes.dart';
 
@@ -85,7 +87,12 @@ Future<void> initDependencies() async {
     () => PostRepositoryImpl(sl(), sl(), sl()),
   );
   sl.registerFactory(
-    () => PostCubit(posts: sl(), location: sl(), detection: sl()),
+    () => PostCubit(
+      posts: sl(),
+      location: sl(),
+      detection: sl(),
+      telemetry: sl(),
+    ),
   );
 
   // --- detection ---
@@ -98,6 +105,19 @@ Future<void> initDependencies() async {
             Directory('${(await getApplicationSupportDirectory()).path}/models')
               ..createSync(recursive: true),
       ),
+    ),
+  );
+
+  // --- telemetry ---
+  sl.registerLazySingleton<TelemetryRepository>(
+    () => ApiTelemetryRepository(
+      apiUrl: Env.piafApiUrl,
+      apiKey: Env.piafApiKey,
+      platform: Platform.isIOS ? 'ios' : 'android',
+      appVersion: () async => (await PackageInfo.fromPlatform()).version,
+      directory: () async => Directory(
+        '${(await getApplicationSupportDirectory()).path}/telemetry',
+      )..createSync(recursive: true),
     ),
   );
 

@@ -24,6 +24,7 @@ import 'support/fake_post_repository.dart';
 import 'support/fake_profile_repository.dart';
 import 'support/fake_ranking_repository.dart';
 import 'support/fake_region_data_source.dart';
+import 'support/fake_telemetry_repository.dart';
 import 'support/test_map_bloc.dart';
 
 /// Counts the position lookups of the camera page.
@@ -65,6 +66,7 @@ void main() {
         posts: FakePostRepository(),
         location: LocationRepositoryImpl(postLocation),
         detection: FakeDetectionRepository(),
+        telemetry: FakeTelemetryRepository(),
       ),
     );
   });
