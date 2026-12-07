@@ -192,6 +192,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileStreakNone => 'Poste une photo pour lancer ta série !';
 
   @override
+  String get profileSignOut => 'Se déconnecter';
+
+  @override
   String get profileOnMapTitle => 'Sur la carte en ce moment';
 
   @override
@@ -304,6 +307,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get postDetailReported => 'Signalé';
+
+  @override
+  String get postDetailActionError =>
+      'Échec de l\'envoi, vérifie ta connexion.';
 
   @override
   String get postDetailReportThanks => 'Merci ! Signalement envoyé';

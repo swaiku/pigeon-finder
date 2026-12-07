@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pigeon_finder/app.dart';
+import 'package:pigeon_finder/core/di/injection.dart';
 import 'package:pigeon_finder/core/error/failures.dart';
 import 'package:pigeon_finder/core/events/posts_changes.dart';
 import 'package:pigeon_finder/core/widgets/pf_chip.dart';
@@ -12,8 +13,11 @@ import 'package:pigeon_finder/features/map/domain/entities/map_post.dart';
 import 'package:pigeon_finder/features/map/domain/repositories/posts_repository.dart';
 import 'package:pigeon_finder/features/pigeondex/presentation/bloc/pigeondex_cubit.dart';
 import 'package:pigeon_finder/features/pigeondex/presentation/pages/pigeondex_page.dart';
+import 'package:pigeon_finder/features/post_detail/presentation/bloc/post_detail_cubit.dart';
 import 'package:pigeon_finder/features/post_detail/presentation/widgets/post_detail_sheet.dart';
 import 'package:pigeon_finder/l10n/app_localizations.dart';
+
+import '../../support/fake_post_detail_repository.dart';
 
 MapPost _post(
   String id,
@@ -168,6 +172,12 @@ void main() {
   testWidgets('the gallery shows month titles, the badge and opens a photo', (
     tester,
   ) async {
+    await sl.reset();
+    sl.registerFactoryParam<PostDetailCubit, MapPost, void>(
+      (post, _) =>
+          PostDetailCubit(post: post, repository: FakePostDetailRepository()),
+    );
+    addTearDown(sl.reset);
     final fresh = _post(
       'fresh',
       DateTime.now().subtract(const Duration(hours: 1)),

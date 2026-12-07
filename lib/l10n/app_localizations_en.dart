@@ -190,6 +190,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileStreakNone => 'Post a photo to start a streak!';
 
   @override
+  String get profileSignOut => 'Sign out';
+
+  @override
   String get profileOnMapTitle => 'On the map right now';
 
   @override
@@ -302,6 +305,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get postDetailReported => 'Reported';
+
+  @override
+  String get postDetailActionError => 'Couldn\'t save, check your connection.';
 
   @override
   String get postDetailReportThanks => 'Thanks! Report sent';

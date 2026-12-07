@@ -105,6 +105,7 @@ class SupabasePostsRepository(final PostsRemoteDataSource _dataSource)
     coos: (row['coos'] as num).toInt(),
     reports: (row['reports'] as num).toInt(),
     mine: row['mine'] as bool? ?? false,
+    likedByMe: row['liked_by_me'] as bool? ?? false,
     description: row['description'] as String?,
   );
 }
