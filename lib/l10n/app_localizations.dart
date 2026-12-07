@@ -925,6 +925,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Uncertain · species to confirm'**
   String get speciesUncertainHint;
+
+  /// No description provided for @analysisNotPigeon.
+  ///
+  /// In en, this message translates to:
+  /// **'Not a pigeon'**
+  String get analysisNotPigeon;
+
+  /// No description provided for @analysisNotPigeonHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a bird that is not a pigeon to take it out.'**
+  String get analysisNotPigeonHint;
 }
 
 class _AppLocalizationsDelegate

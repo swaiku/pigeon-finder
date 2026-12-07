@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
+import 'package:uuid/uuid.dart';
 
 import '../../domain/entities/detection_result.dart';
 import 'release_manifest.dart';
@@ -348,6 +349,9 @@ DetectionResult runPipeline(
       photo.width,
       photo.height,
     );
+    // Fully outside the photo once clipped: no bird to crop, and the
+    // telemetry contract refuses boxes without area.
+    if (box.right <= box.left || box.bottom <= box.top) continue;
     final rect = squareCropRect(box);
     final crop = resizeBicubic(
       cropSquare(photo, rect.left, rect.top, rect.side),
@@ -369,6 +373,7 @@ DetectionResult runPipeline(
         species: abstained ? 'other' : manifest.classes[best],
         confidence: probs[best],
         abstained: abstained,
+        objectId: const Uuid().v4(),
       ),
     );
   }

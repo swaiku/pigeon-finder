@@ -9,6 +9,7 @@ import 'package:pigeon_finder/features/post/presentation/bloc/post_cubit.dart';
 import '../../support/fake_detection_repository.dart';
 import '../../support/fake_location_data_source.dart';
 import '../../support/fake_post_repository.dart';
+import '../../support/fake_telemetry_repository.dart';
 
 class _DeniedLocation implements LocationDataSource {
   const _DeniedLocation();
@@ -35,6 +36,7 @@ class _NoFixLocation extends _DeniedLocation {
 void main() {
   late FakePostRepository posts;
   late FakeDetectionRepository detection;
+  late FakeTelemetryRepository telemetry;
 
   PostCubit build({
     LocationDataSource location = const FakeLocationDataSource(),
@@ -42,11 +44,13 @@ void main() {
     posts: posts,
     location: LocationRepositoryImpl(location),
     detection: detection,
+    telemetry: telemetry,
   );
 
   setUp(() {
     posts = FakePostRepository();
     detection = FakeDetectionRepository();
+    telemetry = FakeTelemetryRepository();
   });
 
   test('prepare stores the user position', () async {
@@ -150,5 +154,44 @@ void main() {
     cubit.dismissError();
     expect(cubit.state.analysis, AnalysisStatus.none);
     expect(cubit.state.detection, isNull);
+  });
+
+  test('each analysis goes to telemetry', () async {
+    final cubit = build();
+    await cubit.analyse('/tmp/p.jpg');
+    expect(telemetry.inferences.single, cubit.state.detection);
+  });
+
+  test(
+    'birds marked as not pigeons leave the count and the feedback says so',
+    () async {
+      detection.birds = 3;
+      final cubit = build();
+      await cubit.analyse('/tmp/p.jpg');
+      cubit
+        ..toggleNotPigeon(1)
+        ..toggleNotPigeon(2)
+        ..toggleNotPigeon(2); // unmarked again
+      expect(cubit.state.pigeonCount, 2);
+      await cubit.publish(photoPath: '/tmp/p.jpg');
+      expect(posts.published.single.pigeonCount, 2);
+      expect(telemetry.feedback.single.$2, {1});
+    },
+  );
+
+  test('no feedback when publishing fails', () async {
+    posts.failure = const NetworkFailure('offline');
+    final cubit = build();
+    await cubit.analyse('/tmp/p.jpg');
+    await cubit.publish(photoPath: '/tmp/p.jpg');
+    expect(telemetry.feedback, isEmpty);
+  });
+
+  test('a new photo clears the marks', () async {
+    final cubit = build();
+    await cubit.analyse('/tmp/p.jpg');
+    cubit.toggleNotPigeon(0);
+    await cubit.analyse('/tmp/q.jpg');
+    expect(cubit.state.notPigeons, isEmpty);
   });
 }

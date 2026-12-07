@@ -6,6 +6,7 @@ import 'dart:isolate';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_litert/flutter_litert.dart';
+import 'package:uuid/uuid.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../domain/entities/detection_result.dart';
@@ -95,6 +96,9 @@ class LiteRtDetectionRepository implements DetectionRepository {
       birds: reply.birds,
       inferenceTime: reply.inferenceTime,
       modelVersion: _release?.version ?? '',
+      predictionId: const Uuid().v4(),
+      imageId: const Uuid().v4(),
+      analysedAt: DateTime.now(),
     );
   }
 }

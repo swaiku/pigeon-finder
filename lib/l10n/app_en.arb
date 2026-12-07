@@ -160,5 +160,7 @@
   "speciesCollaredDove": "Collared dove",
   "speciesOther": "Other bird",
   "speciesUncertain": "Uncertain",
-  "speciesUncertainHint": "Uncertain · species to confirm"
+  "speciesUncertainHint": "Uncertain · species to confirm",
+  "analysisNotPigeon": "Not a pigeon",
+  "analysisNotPigeonHint": "Tap a bird that is not a pigeon to take it out."
 }

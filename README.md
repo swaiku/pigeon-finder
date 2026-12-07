@@ -225,13 +225,19 @@ app downloads the latest release from pigeon-api at start (`GET
 /models/latest`), checks every SHA-256 and keeps it in its own storage.
 Without any release, the photo review shows an analysis error.
 
+With `PIAF_API_KEY` set too, each analysis sends an anonymous telemetry event
+to pigeon-api, and publishing sends one feedback event per bird: agreement, or
+"not a pigeon" for the birds the user tapped out (`piaf/contracts`). Events wait
+in a queue on the phone while it is offline.
+
 Supabase credentials are injected at build time and never committed:
 
 ```sh
 flutter run \
   --dart-define=SUPABASE_URL=https://<project>.supabase.co \
   --dart-define=SUPABASE_ANON_KEY=<anon-key> \
-  --dart-define=PIAF_API_URL=https://<host>/api
+  --dart-define=PIAF_API_URL=https://<host>/api \
+  --dart-define=PIAF_API_KEY=<api-key>
 ```
 
 Checks:
@@ -316,7 +322,8 @@ build of the push). Dependabot opens weekly dependency PRs against `develop`
 Required repository secrets: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
 `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD` and `ANDROID_KEY_ALIAS`
 (the release APK is signed with this stable key, so updates install over the
-previous version). Required repository variable: `PIAF_API_URL`.
+previous version), and `PIAF_API_KEY`. Required repository variable:
+`PIAF_API_URL`.
 
 Local release builds without `android/app/upload-keystore.jks` fall back to
 the debug key.

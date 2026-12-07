@@ -22,11 +22,15 @@ String birdName(AppLocalizations l10n, DetectedBird bird) =>
     bird.abstained ? l10n.speciesUncertain : speciesName(l10n, bird.species);
 
 /// The photo, cropped to fill like the review page, with a box and a tag per
-/// bird when [result] is given (green, or amber when uncertain).
+/// bird when [result] is given (green, amber when uncertain, red when the
+/// user marked it as not a pigeon). With [onTapBird], tapping a box passes
+/// its index.
 class const DetectionPhoto({
   super.key,
   required final String path,
   final DetectionResult? result,
+  final Set<int> notPigeons = const {},
+  final ValueChanged<int>? onTapBird,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -40,25 +44,50 @@ class const DetectionPhoto({
       child: SizedBox(
         width: result.photoWidth.toDouble(),
         height: result.photoHeight.toDouble(),
-        child: CustomPaint(
-          foregroundPainter: _BoxesPainter(result, [
-            for (final b in result.birds)
-              AppLocalizations.of(context)!.analysisConfidence(
-                birdName(AppLocalizations.of(context)!, b),
-                (b.confidence * 100).round(),
-              ),
-          ]),
-          child: Image.file(File(path), fit: BoxFit.fill),
+        child: GestureDetector(
+          // In photo pixels too: FittedBox scales the tap with the photo.
+          onTapUp: onTapBird == null
+              ? null
+              : (details) {
+                  final index = birdAt(result, details.localPosition);
+                  if (index != null) onTapBird!(index);
+                },
+          child: CustomPaint(
+            foregroundPainter: _BoxesPainter(result, notPigeons, [
+              for (final (i, b) in result.birds.indexed)
+                notPigeons.contains(i)
+                    ? AppLocalizations.of(context)!.analysisNotPigeon
+                    : AppLocalizations.of(context)!.analysisConfidence(
+                        birdName(AppLocalizations.of(context)!, b),
+                        (b.confidence * 100).round(),
+                      ),
+            ]),
+            child: Image.file(File(path), fit: BoxFit.fill),
+          ),
         ),
       ),
     );
   }
 }
 
+/// Index of the smallest box under [point] (photo pixels): in a flock,
+/// boxes overlap and the small one is the bird the finger aims at.
+int? birdAt(DetectionResult result, Offset point) {
+  int? best;
+  var bestArea = double.infinity;
+  for (final (i, b) in result.birds.indexed) {
+    final box = Rect.fromLTRB(b.left, b.top, b.right, b.bottom);
+    final area = box.width * box.height;
+    if (box.contains(point) && area < bestArea) (best, bestArea) = (i, area);
+  }
+  return best;
+}
+
 class _BoxesPainter extends CustomPainter {
-  _BoxesPainter(this.result, this.labels);
+  _BoxesPainter(this.result, this.notPigeons, this.labels);
 
   final DetectionResult result;
+  final Set<int> notPigeons;
   final List<String> labels;
 
   @override
@@ -66,7 +95,12 @@ class _BoxesPainter extends CustomPainter {
     // About 3 px and 11 px on a phone screen, whatever the photo size.
     final unit = math.max(size.width, size.height) / 360;
     for (final (i, bird) in result.birds.indexed) {
-      final color = bird.abstained ? AppColors.grain : AppColors.iridescent;
+      final rejected = notPigeons.contains(i);
+      final color = rejected
+          ? AppColors.pin
+          : bird.abstained
+          ? AppColors.grain
+          : AppColors.iridescent;
       final box = Rect.fromLTRB(bird.left, bird.top, bird.right, bird.bottom);
       canvas.drawRRect(
         RRect.fromRectAndRadius(box, Radius.circular(4 * unit)),
@@ -82,7 +116,7 @@ class _BoxesPainter extends CustomPainter {
             fontFamily: AppTypography.body,
             fontWeight: FontWeight.w800,
             fontSize: 5.5 * unit,
-            color: bird.abstained ? AppColors.night : Colors.white,
+            color: bird.abstained && !rejected ? AppColors.night : Colors.white,
           ),
         ),
         textDirection: TextDirection.ltr,
@@ -104,5 +138,7 @@ class _BoxesPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_BoxesPainter old) =>
-      old.result != result || old.labels != labels;
+      old.result != result ||
+      old.notPigeons != notPigeons ||
+      old.labels != labels;
 }

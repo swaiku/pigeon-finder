@@ -566,4 +566,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get speciesUncertainHint => 'Incertain · espèce à confirmer';
+
+  @override
+  String get analysisNotPigeon => 'Pas un pigeon';
+
+  @override
+  String get analysisNotPigeonHint =>
+      'Touche un oiseau qui n\'est pas un pigeon pour le retirer.';
 }

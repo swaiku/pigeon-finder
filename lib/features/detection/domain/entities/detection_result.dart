@@ -19,9 +19,13 @@ class const DetectedBird({
 
   /// Whether the classifier was not sure enough and answered `other`.
   required final bool abstained,
+
+  /// Random UUID of this bird, shared by its telemetry and feedback events.
+  final String objectId = '',
 }) extends Equatable {
   @override
   List<Object?> get props => [
+    objectId,
     left,
     top,
     right,
@@ -47,11 +51,22 @@ class const DetectionResult({
 
   /// Release of the models that answered, such as `0.1.0`.
   final String modelVersion = '',
+
+  /// Random UUIDs of this inference and of its photo, shared by the
+  /// telemetry and feedback events (`piaf/contracts`).
+  final String predictionId = '',
+  final String imageId = '',
+
+  /// When the inference finished, on the phone.
+  final DateTime? analysedAt,
 }) extends Equatable {
   int get count => birds.length;
 
   @override
   List<Object?> get props => [
+    predictionId,
+    imageId,
+    analysedAt,
     photoWidth,
     photoHeight,
     birds,
