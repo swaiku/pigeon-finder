@@ -10,7 +10,10 @@ class const Profile({
 
   /// Posts the user cooed (liked).
   final int likesGiven = 0,
+
+  /// Points of the user's visible posts plus those of their coos.
+  final int score = 0,
 }) extends Equatable {
   @override
-  List<Object?> get props => [username, avatarUrl, likesGiven];
+  List<Object?> get props => [username, avatarUrl, likesGiven, score];
 }

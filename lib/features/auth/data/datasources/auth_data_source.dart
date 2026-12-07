@@ -17,6 +17,9 @@ class const SupabaseAuthDataSource(final SupabaseClient _client) {
   Future<void> verifyCode(String email, String code) =>
       _client.auth.verifyOTP(email: email, token: code, type: OtpType.email);
 
+  /// Clears the local session first, then revokes it on the server.
+  Future<void> signOut() => _client.auth.signOut();
+
   /// Throws `PostgrestException` (code 23505) when the pseudo is taken.
   Future<void> saveProfile(
     String pseudo, {
