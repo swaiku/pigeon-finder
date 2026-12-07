@@ -11,6 +11,14 @@ offer actions the RLS policies refuse. ([b8bc13d](https://github.com/swaiku/pige
 
 The profile cubit now lives above the tabs so the map header reads the
 user's my_score and initial instead of placeholders. ([e717387](https://github.com/swaiku/pigeon-finder/commit/e717387b54fd1f45f8d2522d2d9ffbf15f6171cf))
+- Send piaf telemetry and the not-a-pigeon feedback
+
+Each analysis queues a telemetry event; tapping a box marks a bird as not
+a pigeon and takes it out of the count. Publishing sends one feedback
+event per bird: other for the marked ones, the prediction otherwise, so
+the monitoring sees agreement too. Events follow piaf/contracts 1.0.0,
+wait in a queue on disk while offline and go to pigeon-api in batches
+with the shared app key (PIAF_API_KEY). ([8005220](https://github.com/swaiku/pigeon-finder/commit/8005220351db5422bdcb11a35167800fe649a12a))
 
 ### 📝 Documentation
 
