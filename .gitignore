@@ -65,3 +65,6 @@ GEMINI.md
 
 # piaf models: fetched by tool/fetch_models.sh, never committed
 /assets/models/*.tflite
+
+# Typst report output
+docs/**/*.pdf
