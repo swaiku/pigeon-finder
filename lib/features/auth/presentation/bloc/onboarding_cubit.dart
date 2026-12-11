@@ -4,6 +4,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../map/domain/repositories/location_repository.dart';
+import '../../domain/entities/auth_rules.dart';
 import '../../domain/repositories/auth_repository.dart';
 
 part 'onboarding_state.dart';
@@ -20,19 +21,39 @@ class OnboardingCubit extends Cubit<OnboardingState> {
   final AuthRepository _auth;
   final LocationRepository _location;
 
-  /// Also used to resend the code.
-  Future<bool> sendCode(String email) =>
-      _run(() => _auth.sendCode(email), email: email, startCooldown: true);
+  bool isValidEmail(String email) => AuthRules.isValidEmail(email);
 
-  Future<bool> verifyCode(String code) =>
-      _run(() => _auth.verifyCode(email: state.email, code: code));
+  bool isValidCode(String code) => AuthRules.isValidCode(code);
+
+  bool isValidPseudo(String pseudo) => AuthRules.isValidPseudo(pseudo);
+
+  /// Also used to resend the code. False without a call when [email] is
+  /// not an address.
+  Future<bool> sendCode(String email) async {
+    final address = email.trim();
+    if (!isValidEmail(address)) return false;
+    return _run(
+      () => _auth.sendCode(address),
+      email: address,
+      startCooldown: true,
+    );
+  }
+
+  Future<bool> verifyCode(String code) async {
+    if (!isValidCode(code)) return false;
+    return _run(() => _auth.verifyCode(email: state.email, code: code));
+  }
 
   Future<bool> saveProfile({
     required String pseudo,
     required bool trainingConsent,
-  }) => _run(
-    () => _auth.saveProfile(pseudo: pseudo, trainingConsent: trainingConsent),
-  );
+  }) async {
+    final name = pseudo.trim();
+    if (!isValidPseudo(name)) return false;
+    return _run(
+      () => _auth.saveProfile(pseudo: name, trainingConsent: trainingConsent),
+    );
+  }
 
   /// Asks for the location permission; the answer does not matter here, the
   /// map falls back on a default view when it is refused.

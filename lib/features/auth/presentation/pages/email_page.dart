@@ -12,8 +12,6 @@ import '../bloc/onboarding_cubit.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/cooldown.dart';
 
-final _emailPattern = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-
 class EmailPage extends StatefulWidget {
   const EmailPage({super.key});
 
@@ -32,7 +30,7 @@ class _EmailPageState extends State<EmailPage> {
 
   Future<void> _submit() async {
     final sent = await context.read<OnboardingCubit>().sendCode(
-      _controller.text.trim(),
+      _controller.text,
     );
     if (sent && mounted) await context.push(AppRoutes.authCode);
   }
@@ -40,9 +38,10 @@ class _EmailPageState extends State<EmailPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final state = context.watch<OnboardingCubit>().state;
+    final cubit = context.watch<OnboardingCubit>();
+    final state = cubit.state;
     final email = _controller.text.trim();
-    final valid = _emailPattern.hasMatch(email);
+    final valid = cubit.isValidEmail(email);
     return AuthScaffold(
       leading: const PfBackButton(),
       title: l10n.authEmailTitle,
