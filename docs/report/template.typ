@@ -33,7 +33,7 @@
   )
 
   image("assets/mse-full.svg",width: 100%)
-  
+
   // Title row.
   align(horizon)[
     #v(-5em)
@@ -54,3 +54,8 @@
   set par(justify: true)
   body
 }
+// Scale a figure body down to the text width when it would overflow the margins.
+#let fit-width(body) = layout(size => {
+  let w = measure(body).width
+  if w > size.width { scale(size.width / w * 100%, reflow: true, body) } else { body }
+})
