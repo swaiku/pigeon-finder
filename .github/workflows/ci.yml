@@ -45,6 +45,22 @@ jobs:
           path: coverage/lcov.info
           if-no-files-found: ignore
 
+  database:
+    name: Database tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: supabase/setup-cli@v1
+        with:
+          # The version we develop with locally.
+          version: 3.6.0
+
+      # Applies every migration to a fresh Postgres, then runs the pgTAP tests.
+      - run: supabase db start
+      - run: supabase test db
+
   build-android:
     name: Build Android (debug APK)
     # Runs in parallel with `check`. Built on every push to develop, and on
