@@ -7,6 +7,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../../core/error/failures.dart';
 import '../../../../core/events/posts_changes.dart';
+import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../map/domain/entities/map_post.dart';
 import '../../../map/domain/repositories/posts_repository.dart';
 import '../../domain/entities/level.dart';
@@ -22,6 +23,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   ProfileCubit({
     required this._profile,
     required this._posts,
+    required this._auth,
     PostsChanges? changes,
   }) : super(const ProfileState()) {
     _changesSub = changes?.stream.listen((_) => unawaited(load()));
@@ -35,6 +37,7 @@ class ProfileCubit extends Cubit<ProfileState> {
   final ProfileRepository _profile;
   // Reads through the map's PostsRepository to share its signed-URL cache.
   final PostsRepository _posts;
+  final AuthRepository _auth;
   StreamSubscription<void>? _changesSub;
   late final Timer _refresh;
 
@@ -89,6 +92,20 @@ class ProfileCubit extends Cubit<ProfileState> {
     } on Failure catch (e) {
       debugPrint('Changing the avatar failed: ${e.message}');
       if (!isClosed) emit(state.copyWith(uploadingAvatar: false));
+      return false;
+    }
+  }
+
+  /// Ends the session on this device.
+  Future<void> signOut() => _auth.signOut();
+
+  /// Deletes the account for good; whether it worked.
+  Future<bool> deleteAccount() async {
+    try {
+      await _auth.deleteAccount();
+      return true;
+    } on Failure catch (e) {
+      debugPrint('Deleting the account failed: ${e.message}');
       return false;
     }
   }

@@ -52,6 +52,7 @@ void main() {
         profile: FakeProfileRepository()
           ..profile = const Profile(username: 'grisou', score: 1240),
         posts: FakePostsRepository(),
+        auth: sl(),
       ),
     );
     sl.registerFactory(

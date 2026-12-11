@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/error/failures.dart';
+import '../../../../core/error/guard_remote.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_data_source.dart';
 
@@ -38,6 +39,9 @@ class const AuthRepositoryImpl(final SupabaseAuthDataSource _dataSource)
       debugPrint('Revoking the session failed: $e');
     }
   }
+
+  @override
+  Future<void> deleteAccount() => guardRemote(_dataSource.deleteAccount);
 
   /// The message reads "...you can only request this after 13 seconds."
   Duration _retryAfter(String message) {

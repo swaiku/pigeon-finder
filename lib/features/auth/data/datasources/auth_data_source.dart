@@ -20,6 +20,14 @@ class const SupabaseAuthDataSource(final SupabaseClient _client) {
   /// Clears the local session first, then revokes it on the server.
   Future<void> signOut() => _client.auth.signOut();
 
+  /// Throws `FunctionException` when the `delete-account` function fails,
+  /// in which case nothing was deleted.
+  Future<void> deleteAccount() async {
+    await _client.functions.invoke('delete-account');
+    // The user is gone: there is no server session left to revoke.
+    await _client.auth.signOut(scope: SignOutScope.local);
+  }
+
   /// Throws `PostgrestException` (code 23505) when the pseudo is taken.
   Future<void> saveProfile(
     String pseudo, {
