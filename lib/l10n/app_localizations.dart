@@ -362,6 +362,36 @@ abstract class AppLocalizations {
   /// **'Sign out'**
   String get profileSignOut;
 
+  /// No description provided for @profileDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get profileDeleteAccount;
+
+  /// No description provided for @profileDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get profileDeleteAccountTitle;
+
+  /// No description provided for @profileDeleteAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your posts, photos and score are deleted for good. Photos you agreed to share for training the AI stay in the dataset, without your name.'**
+  String get profileDeleteAccountBody;
+
+  /// No description provided for @profileDeleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get profileDeleteAccountConfirm;
+
+  /// No description provided for @profileDeleteAccountError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete your account, try again.'**
+  String get profileDeleteAccountError;
+
   /// No description provided for @profileOnMapTitle.
   ///
   /// In en, this message translates to:

@@ -47,4 +47,15 @@ class FakeAuthRepository implements AuthRepository {
 
   @override
   Future<void> signOut() async => isSignedIn = false;
+
+  /// Thrown by [deleteAccount] when set.
+  Failure? deleteFailure;
+  bool deleted = false;
+
+  @override
+  Future<void> deleteAccount() async {
+    if (deleteFailure case final f?) throw f;
+    deleted = true;
+    isSignedIn = false;
+  }
 }

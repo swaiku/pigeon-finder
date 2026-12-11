@@ -9,11 +9,10 @@ import '../../../../core/widgets/pf_back_button.dart';
 import '../../../../core/widgets/pf_button.dart';
 import '../../../../core/widgets/pf_otp_field.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/auth_rules.dart';
 import '../bloc/onboarding_cubit.dart';
 import '../widgets/auth_scaffold.dart';
 import '../widgets/cooldown.dart';
-
-const _codeLength = 6;
 
 class CodePage extends StatefulWidget {
   const CodePage({super.key});
@@ -43,7 +42,8 @@ class _CodePageState extends State<CodePage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context).textTheme;
-    final state = context.watch<OnboardingCubit>().state;
+    final cubit = context.watch<OnboardingCubit>();
+    final state = cubit.state;
     return AuthScaffold(
       leading: const PfBackButton(),
       title: l10n.authCodeTitle,
@@ -61,7 +61,10 @@ class _CodePageState extends State<CodePage> {
       ),
       body: Column(
         children: [
-          PfOtpField(onChanged: (v) => setState(() => _code = v)),
+          PfOtpField(
+            length: AuthRules.codeLength,
+            onChanged: (v) => setState(() => _code = v),
+          ),
           if (_verifyFailed) ...[
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -87,7 +90,7 @@ class _CodePageState extends State<CodePage> {
           const SizedBox(height: AppSpacing.lg),
           PfButton(
             label: l10n.authValidate,
-            onPressed: _code.length == _codeLength && !state.isLoading
+            onPressed: cubit.isValidCode(_code) && !state.isLoading
                 ? _verify
                 : null,
           ),

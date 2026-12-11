@@ -15,6 +15,25 @@ void main() {
 
   setUp(() => auth = FakeAuthRepository(isSignedIn: false, hasProfile: false));
 
+  test('the pseudo follows the profiles.username constraint', () {
+    final cubit = build();
+    expect(cubit.isValidPseudo('coo'), isTrue);
+    expect(cubit.isValidPseudo('  biset_75  '), isTrue);
+    expect(cubit.isValidPseudo('co'), isFalse);
+    expect(cubit.isValidPseudo('a' * 31), isFalse);
+    expect(cubit.isValidPseudo('pigeon!'), isFalse);
+  });
+
+  test('an invalid input never reaches the server', () async {
+    final cubit = build();
+    expect(await cubit.sendCode('not-an-email'), isFalse);
+    expect(
+      await cubit.saveProfile(pseudo: 'x', trainingConsent: true),
+      isFalse,
+    );
+    expect(auth.savedPseudo, isNull);
+  });
+
   test('sendCode remembers the email', () async {
     final cubit = build();
     expect(await cubit.sendCode('a@b.fr'), isTrue);

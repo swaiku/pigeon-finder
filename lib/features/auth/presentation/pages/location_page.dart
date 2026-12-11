@@ -36,15 +36,15 @@ class _LocationPageState extends State<LocationPage> {
             children: [
               const Spacer(),
               Container(
-                width: 150,
-                height: 150,
+                width: AppSpacing.hero,
+                height: AppSpacing.hero,
                 decoration: BoxDecoration(
                   color: AppColors.dangerContainer,
-                  borderRadius: BorderRadius.circular(40),
+                  borderRadius: BorderRadius.circular(AppSpacing.radiusHero),
                 ),
                 child: const Icon(
                   Icons.location_on,
-                  size: 80,
+                  size: AppSpacing.iconHero,
                   color: AppColors.pin,
                 ),
               ),

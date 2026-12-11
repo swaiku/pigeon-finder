@@ -15,6 +15,16 @@ import '../bloc/ranking_cubit.dart';
 
 const _margin = AppSpacing.roomy;
 
+/// Room left under the list for the user's own row pinned at the bottom.
+const _pinnedRowRoom = 80.0;
+
+/// Podium avatars: the winner's is bigger.
+const _topAvatarSize = 72.0;
+const _avatarSize = 58.0;
+
+/// Names under the podium are smaller than the label style.
+const _nameFontSize = 13.0;
+
 /// Avatar backgrounds, picked from the username so a player keeps theirs.
 const _avatarColors = [
   AppColors.iridescent,
@@ -152,7 +162,7 @@ class const _Leaderboard({required final RankingState state})
               AppSpacing.xxxl,
               _margin,
               // Room for the pinned row and the floating bottom bar.
-              bottomInset + (me != null ? 80 : _margin),
+              bottomInset + (me != null ? _pinnedRowRoom : _margin),
             ),
             children: [
               _Podium(entries: state.podium),
@@ -249,7 +259,7 @@ class const _Step({
     final l10n = AppLocalizations.of(context)!;
     final textTheme = Theme.of(context).textTheme;
     final onStep = Theme.of(context).colorScheme.onSecondary;
-    final avatarSize = top ? 72.0 : 58.0;
+    final avatarSize = top ? _topAvatarSize : _avatarSize;
     return Semantics(
       label:
           '${entry.rank}, ${entry.username}, '
@@ -273,7 +283,7 @@ class const _Step({
             entry.username,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
-            style: textTheme.labelLarge?.copyWith(fontSize: 13),
+            style: textTheme.labelLarge?.copyWith(fontSize: _nameFontSize),
           ),
           const SizedBox(height: AppSpacing.cozy),
           Container(

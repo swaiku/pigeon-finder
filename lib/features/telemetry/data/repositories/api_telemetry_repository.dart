@@ -208,9 +208,9 @@ class ApiTelemetryRepository implements TelemetryRepository {
 
   Future<List<Object?>> _read(String kind) async {
     final file = File('${(await directory()).path}/$kind.json');
-    if (!file.existsSync()) return [];
+    if (!await file.exists()) return [];
     try {
-      return jsonDecode(file.readAsStringSync()) as List<Object?>;
+      return jsonDecode(await file.readAsString()) as List<Object?>;
     } on FormatException {
       return []; // a corrupt queue is lost, not fatal
     }
@@ -218,9 +218,9 @@ class ApiTelemetryRepository implements TelemetryRepository {
 
   Future<void> _write(String kind, List<Object?> queue) async {
     final dir = (await directory()).path;
-    final temporary = File('$dir/.$kind.json')
-      ..writeAsStringSync(jsonEncode(queue), flush: true);
-    temporary.renameSync('$dir/$kind.json');
+    final temporary = await File('$dir/.$kind.json')
+        .writeAsString(jsonEncode(queue), flush: true);
+    await temporary.rename('$dir/$kind.json');
   }
 
   String? _install;
@@ -229,9 +229,9 @@ class ApiTelemetryRepository implements TelemetryRepository {
   Future<String> _installId() async {
     if (_install case final id?) return id;
     final file = File('${(await directory()).path}/install_id');
-    if (!file.existsSync()) {
-      file.writeAsStringSync(const Uuid().v4(), flush: true);
+    if (!await file.exists()) {
+      await file.writeAsString(const Uuid().v4(), flush: true);
     }
-    return _install = file.readAsStringSync().trim();
+    return _install = (await file.readAsString()).trim();
   }
 }
