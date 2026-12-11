@@ -277,6 +277,7 @@ class const _ViewfinderView({
   static const _sideSize = 48.0;
   static const _frameInset = 44.0;
   static const _frameHeight = 374.0;
+  static const _closeSize = 42.0;
 
   @override
   Widget build(BuildContext context) {
@@ -328,7 +329,7 @@ class const _ViewfinderView({
                 child: _GlassButton(
                   icon: Icons.close_rounded,
                   tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-                  size: 42,
+                  size: _closeSize,
                   onPressed: context.pop,
                 ),
               ),

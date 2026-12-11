@@ -50,7 +50,9 @@ class const PfStatusChip({
         borderRadius: BorderRadius.circular(
           AppSpacing.radiusChip + AppSpacing.xs,
         ),
-        border: filled ? null : Border.all(color: background, width: 2),
+        border: filled
+            ? null
+            : Border.all(color: background, width: AppSpacing.border),
       ),
       child: Text(
         label,
@@ -68,11 +70,17 @@ class const PfCountBadge({super.key, required final String label})
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.compact,
+        vertical: AppSpacing.xxs,
+      ),
       decoration: BoxDecoration(
         color: colorScheme.secondary,
         borderRadius: BorderRadius.circular(AppSpacing.radiusChip),
-        border: Border.all(color: colorScheme.surface, width: 2),
+        border: Border.all(
+          color: colorScheme.surface,
+          width: AppSpacing.border,
+        ),
       ),
       child: Text(
         label,

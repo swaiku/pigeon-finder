@@ -148,9 +148,7 @@ class const _Body({
         const SizedBox(height: AppSpacing.md),
         TextButton(
           onPressed: () => _confirmDeleteAccount(context),
-          style: TextButton.styleFrom(
-            foregroundColor: Theme.of(context).colorScheme.error,
-          ),
+          style: TextButton.styleFrom(foregroundColor: AppColors.danger),
           child: Text(l10n.profileDeleteAccount),
         ),
       ],
@@ -241,9 +239,7 @@ Future<void> _confirmDeleteAccount(BuildContext context) async {
         ),
         TextButton(
           onPressed: () => Navigator.pop(dialogContext, true),
-          style: TextButton.styleFrom(
-            foregroundColor: Theme.of(dialogContext).colorScheme.error,
-          ),
+          style: TextButton.styleFrom(foregroundColor: AppColors.danger),
           child: Text(l10n.profileDeleteAccountConfirm),
         ),
       ],

@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/pf_back_button.dart';
 import '../../../../core/widgets/pf_button.dart';
 import '../../../../core/widgets/pf_text_field.dart';
@@ -57,14 +58,14 @@ class _EmailPageState extends State<EmailPage> {
             onChanged: (_) => setState(() {}),
           ),
           if (state.status == OnboardingStatus.failure) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: AppSpacing.sm),
             Text(
               l10n.authError,
               style: Theme.of(context).textTheme.bodySmall
                   ?.copyWith(color: AppColors.danger),
             ),
           ],
-          const SizedBox(height: 22),
+          const SizedBox(height: AppSpacing.xxl),
           // A new address is not covered by the limit on the previous one.
           Cooldown(
             until: email == state.email ? state.retryUntil : null,
@@ -77,7 +78,7 @@ class _EmailPageState extends State<EmailPage> {
                       : null,
                 ),
                 if (timeLeft != null) ...[
-                  const SizedBox(height: 12),
+                  const SizedBox(height: AppSpacing.md),
                   Text(
                     l10n.authResendIn(timeLeft),
                     style: Theme.of(context).textTheme.bodyMedium

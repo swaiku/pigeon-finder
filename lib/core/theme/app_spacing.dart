@@ -28,6 +28,13 @@ abstract final class AppSpacing {
   static const double avatarSm = 34;
   static const double avatarMd = 44;
 
+  /// The big illustration of the welcome and location pages.
+  static const double hero = 150;
+  static const double iconHero = 80;
+
+  /// Width of the outlines of fields, chips and checkboxes.
+  static const double border = 2;
+
   // --- Radii --------------------------------------------------------------
   // Named directly after the board's own scale: vignette, bouton, carte,
   // panneau, feuille. radiusChip and radiusPill are not in that table but
@@ -39,6 +46,7 @@ abstract final class AppSpacing {
   static const double radiusPanel = 20;
   static const double radiusPill = 22;
   static const double radiusSheet = 28;
+  static const double radiusHero = 40;
 
   // --- Shadows ------------------------------------------------------------
   // Alpha values match the rgba() recipes used throughout the design
