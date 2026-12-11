@@ -8,10 +8,8 @@ Ce chapitre décrit comment nous avons utilisé des assistants d'IA générative
   columns: (auto, auto, 1fr),
   [Outil], [Utilisé par], [Usage],
   [Claude Code (Anthropic)], [Jérémy Prin], [Assistant de code dans le terminal, utilisé sur tout le projet : code Flutter, migrations Supabase, tests, CI et rapport. Il travaille directement dans le dépôt, à partir d'instructions écrites par l'utilisateur.],
-  [Claude Code (Anthropic)], [Michael Strefeler], [_TODO_],
+  [Claude Code (Anthropic)], [Michael Strefeler], [Utilisé pour la mise en place de Supabase (migrations, RLS, Edge Functions), les fonctionnalités Flutter (caméra et publication, Pigeondex, page de profil), leurs tests, et le rapport.],
 )
-
-// TODO : compléter la ligne de Michael (outils, usages).
 
 == Usages par phase
 

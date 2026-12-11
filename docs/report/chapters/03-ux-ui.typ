@@ -1,5 +1,6 @@
 #import "../template.typ": fit-width
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, node, edge
+#import "../template.typ": coul
 
 #let screen(path, label) = figure(
   image(path, width: 100%, height: 7.6cm, fit: "contain"),
@@ -14,7 +15,7 @@
 == Démarche
 
 // TODO : ajouter les retours obtenus lors de la validation des maquettes.
-Nous n'avons pas fait de wireframes. Le design system et les scénarios d'usage étaient assez précis pour dessiner directement les écrans en haute fidélité dans Penpot, un écran par étape de scénario, en commençant par le parcours le plus fréquent : carte, caméra, vérification, publication. Les éléments répétés (bouton principal, champ de saisie, case du code, barre d'onglets) sont devenus des composants Penpot dès les premières maquettes. Ces mêmes composants ont ensuite été recréés un à un dans Flutter, ce qui a rendu le passage de la maquette au code assez direct.
+Nous n'avons pas fait de wireframes. Le design system et les scénarios d'usage étaient assez précis pour dessiner directement les écrans en haute fidélité dans Penpot (#link("penpot.app")), un écran par étape de scénario, en commençant par le parcours le plus fréquent : carte, caméra, vérification, publication. Les éléments répétés (bouton principal, champ de saisie, case du code, barre d'onglets) sont devenus des composants Penpot dès les premières maquettes. Ces mêmes composants ont ensuite été recréés un à un dans Flutter, ce qui a rendu le passage de la maquette au code assez direct.
 
 Les maquettes ont aussi servi à trancher des questions de jeu avant d'écrire du code : que voit l'utilisateur quand l'IA refuse sa photo, comment montrer le temps restant d'une photo sans ajouter de texte, que montrer quand le joueur est loin dans le classement.
 
@@ -22,7 +23,7 @@ Les maquettes ont aussi servi à trancher des questions de jeu avant d'écrire d
 
 Toutes les valeurs visuelles sont définies une seule fois dans le thème de l'application, et aucun écran ne fixe lui-même une couleur ou un espacement.
 
-- *Couleurs.* La palette reprend la ville et le pigeon : un bleu nuit (`#1F3A5F`) pour le texte et les fonds sombres, un rouge (`#EE3350`) pour les épingles et l'action principale, un vert irisé (`#2E9C8F`) qui rappelle les reflets du cou, un jaune grain (`#F6B93B`), et des fonds crème proches du pavé. Chaque couleur d'état (succès, danger, avertissement) a un fond et une couleur de texte.
+- *Couleurs.* La palette reprend la ville et le pigeon : un bleu nuit #coul("#1F3A5F") pour le texte et les fonds sombres, un rouge #coul("#EE3350") pour les épingles et l'action principale, un vert irisé #coul("#2E9C8F") qui rappelle les reflets du cou, un jaune grain #coul("#F6B93B"), et des fonds crème proches du pavé. Chaque couleur d'état (succès, danger, avertissement) a un fond et une couleur de texte.
 - *Typographie.* Fredoka, arrondie, pour les titres ; Nunito pour le texte courant ; JetBrains Mono pour les chiffres.
 - *Espacements et formes.* Une échelle nommée de 2 à 32 px, des tailles fixes pour les icônes et les avatars, des rayons d'arrondi communs, et des durées d'animation partagées.
 

@@ -19,7 +19,7 @@ La première impose un parcours de publication très court : un bouton central t
 == Scénarios d'usage
 
 + *Première ouverture.* L'utilisateur entre son e-mail, reçoit un code à 6 chiffres, choisit un pseudo, puis autorise la localisation. Il arrive sur la carte centrée sur sa position.
-+ *Publication.* Il ouvre la caméra et prend la photo. L'IA encadre les oiseaux trouvés et affiche leur espèce. Il retire d'un tap un oiseau qui n'est pas un pigeon, ajoute une description s'il le souhaite et publie. La carte se met à jour.
++ *Publication.* Il ouvre la caméra et prend la photo. L'IA encadre les oiseaux trouvés et affiche leur espèce. Il retire d'une touche un oiseau qui n'est pas un pigeon, ajoute une description s'il le souhaite et publie. La carte se met à jour.
 + *Exploration.* Il parcourt la carte, ouvre une épingle, like la photo ou la signale.
 + *Progression.* Il consulte son profil (niveau, badges, score), son Pigeondex et son rang.
 

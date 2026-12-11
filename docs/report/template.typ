@@ -59,3 +59,9 @@
   let w = measure(body).width
   if w > size.width { scale(size.width / w * 100%, reflow: true, body) } else { body }
 })
+
+#let coul(hex) = {
+  box(width: 0.8em, height: 0.8em, fill: rgb(hex), radius: 2pt, baseline: 0.1em)
+  h(0.25em)
+  raw(hex)
+}
