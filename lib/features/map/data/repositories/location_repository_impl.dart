@@ -9,6 +9,10 @@ class const LocationRepositoryImpl(final LocationDataSource _dataSource)
   Future<LatLng> getUserPosition() => _dataSource.getCurrentPosition();
 
   @override
+  Future<LatLng> getApproximateUserPosition() =>
+      _dataSource.getApproximatePosition();
+
+  @override
   Future<bool> requestPermission() => _dataSource.requestPermission();
 
   @override

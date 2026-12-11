@@ -16,14 +16,21 @@ class const SupabaseRankingRepository(final RankingRemoteDataSource _dataSource)
   Future<List<RankingEntry>> getLeaderboard(
     RankingScope scope, {
     String? countryCode,
-  }) async {
+  }) => _guard(() async {
+    final rows = await _dataSource.leaderboard(
+      scope: scope.name,
+      countryCode: countryCode,
+      limit: limit,
+    );
+    return [for (final row in rows) fromRow(row)];
+  });
+
+  @override
+  Future<String?> getLatestPostCity() => _guard(_dataSource.latestPostCity);
+
+  static Future<T> _guard<T>(Future<T> Function() call) async {
     try {
-      final rows = await _dataSource.leaderboard(
-        scope: scope.name,
-        countryCode: countryCode,
-        limit: limit,
-      );
-      return [for (final row in rows) fromRow(row)];
+      return await call();
     } on SocketException catch (e) {
       throw NetworkFailure(e.message);
     } on PostgrestException catch (e) {

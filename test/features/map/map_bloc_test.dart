@@ -316,6 +316,9 @@ class _WalkingLocation implements LocationDataSource {
   Future<LatLng> getCurrentPosition() async => start;
 
   @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
+
+  @override
   Future<bool> requestPermission() async => true;
 
   @override
@@ -328,6 +331,9 @@ class _DeniedLocation implements LocationDataSource {
   @override
   Future<LatLng> getCurrentPosition() async =>
       throw const PermissionFailure('denied');
+
+  @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
 
   @override
   Future<bool> requestPermission() async => false;

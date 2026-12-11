@@ -24,6 +24,9 @@ class _NoLocation implements LocationRepository {
       Future.error(const PermissionFailure('denied'));
 
   @override
+  Future<LatLng> getApproximateUserPosition() => getUserPosition();
+
+  @override
   Future<bool> requestPermission() async => false;
 
   @override
@@ -64,12 +67,14 @@ void main() {
   ];
 
   test('load opens around the user, with the place names as labels', () async {
-    final ranking = FakeRankingRepository({RankingScope.nearby: paris});
+    final ranking = FakeRankingRepository({RankingScope.nearby: paris})
+      ..latestPostCity = 'Paris';
     final cubit = _cubit(ranking);
 
     expect(await cubit.load(), isTrue);
 
-    expect(ranking.calls, [(RankingScope.nearby, 'FR')]);
+    // Nearby is centered on the latest post: it does not wait for the GPS.
+    expect(ranking.calls, [(RankingScope.nearby, null)]);
     expect(cubit.state.status, RankingStatus.ready);
     expect(cubit.state.labels, {
       RankingScope.city: 'Paris',
@@ -82,6 +87,27 @@ void main() {
     ]);
     expect(cubit.state.others.single.username, 'grisou');
     expect(cubit.state.me?.username, 'grisou');
+  });
+
+  test('names the city of the latest post, not the current one', () async {
+    // Posted in Lyon, now in Paris: the server centers the city on Lyon.
+    final ranking = FakeRankingRepository()..latestPostCity = 'Lyon';
+    final cubit = _cubit(ranking);
+
+    await cubit.load();
+
+    expect(cubit.state.labels, {
+      RankingScope.city: 'Lyon',
+      RankingScope.country: 'France',
+    });
+  });
+
+  test('without a post, keeps the generic city label', () async {
+    final cubit = _cubit(FakeRankingRepository());
+
+    await cubit.load();
+
+    expect(cubit.state.labels, {RankingScope.country: 'France'});
   });
 
   test('without a position, lets the server use the latest post', () async {
@@ -182,7 +208,7 @@ void main() {
             nextRank: 4,
           ),
         ],
-      }),
+      })..latestPostCity = 'Paris',
       location: const LocationRepositoryImpl(FakeLocationDataSource()),
       regions: const RegionRepositoryImpl(FakeRegionDataSource()),
     );
@@ -194,6 +220,8 @@ void main() {
       ),
     );
     await tester.runAsync(cubit.load);
+    // The rows and the place names arrive as two states.
+    await tester.pump();
     await tester.pump();
 
     expect(find.text('Nearby'), findsOne);

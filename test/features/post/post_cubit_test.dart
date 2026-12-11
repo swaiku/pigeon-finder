@@ -19,6 +19,9 @@ class _DeniedLocation implements LocationDataSource {
       throw const PermissionFailure('denied');
 
   @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
+
+  @override
   Future<bool> requestPermission() async => false;
 
   @override
