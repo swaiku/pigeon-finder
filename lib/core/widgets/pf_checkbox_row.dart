@@ -10,6 +10,8 @@ class const PfCheckboxRow({
   required final ValueChanged<bool> onChanged,
   required final String label,
 }) extends StatelessWidget {
+  static const _radius = 7.0;
+
   @override
   Widget build(BuildContext context) {
     return InkWell(
@@ -23,9 +25,12 @@ class const PfCheckboxRow({
             onChanged: (v) => onChanged(v ?? false),
             visualDensity: VisualDensity.compact,
             materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            side: const BorderSide(color: AppColors.trait, width: 2),
+            side: const BorderSide(
+              color: AppColors.trait,
+              width: AppSpacing.border,
+            ),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(7),
+              borderRadius: BorderRadius.circular(_radius),
             ),
           ),
           const SizedBox(width: AppSpacing.sm),

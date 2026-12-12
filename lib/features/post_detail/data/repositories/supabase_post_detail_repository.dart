@@ -1,8 +1,6 @@
-import 'dart:io';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../core/error/failures.dart';
+import '../../../../core/error/guard_remote.dart';
 import '../../domain/repositories/post_detail_repository.dart';
 import '../datasources/post_detail_remote_data_source.dart';
 
@@ -21,17 +19,12 @@ class const SupabasePostDetailRepository(
   Future<void> report(String postId) =>
       _guard(() => _dataSource.report(postId));
 
-  Future<void> _guard(Future<void> Function() call) async {
+  /// A duplicate means the coo or report is already there: done.
+  Future<void> _guard(Future<void> Function() call) => guardRemote(() async {
     try {
       await call();
-    } on SocketException catch (e) {
-      throw NetworkFailure(e.message);
     } on PostgrestException catch (e) {
-      if (e.code == _duplicate) return;
-      throw ServerFailure(e.message);
-    } on Exception catch (e) {
-      // Offline errors reach us wrapped in the http client's exception.
-      throw NetworkFailure(e.toString());
+      if (e.code != _duplicate) rethrow;
     }
-  }
+  });
 }

@@ -8,12 +8,12 @@ import 'package:pigeon_finder/core/error/failures.dart';
 import 'package:pigeon_finder/core/events/posts_changes.dart';
 import 'package:pigeon_finder/features/map/data/datasources/location_data_source.dart';
 import 'package:pigeon_finder/features/map/data/datasources/region_data_source.dart';
-import 'package:pigeon_finder/features/map/data/repositories/fake_posts_repository.dart';
 import 'package:pigeon_finder/features/map/domain/entities/map_post.dart';
 import 'package:pigeon_finder/features/map/domain/entities/region_level.dart';
 import 'package:pigeon_finder/features/map/domain/repositories/posts_repository.dart';
 import 'package:pigeon_finder/features/map/presentation/bloc/map_bloc.dart';
 
+import '../../support/fake_posts_repository.dart';
 import '../../support/test_map_bloc.dart';
 
 class _FailingPosts implements PostsRepository {
@@ -316,6 +316,9 @@ class _WalkingLocation implements LocationDataSource {
   Future<LatLng> getCurrentPosition() async => start;
 
   @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
+
+  @override
   Future<bool> requestPermission() async => true;
 
   @override
@@ -328,6 +331,9 @@ class _DeniedLocation implements LocationDataSource {
   @override
   Future<LatLng> getCurrentPosition() async =>
       throw const PermissionFailure('denied');
+
+  @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
 
   @override
   Future<bool> requestPermission() async => false;

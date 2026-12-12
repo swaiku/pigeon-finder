@@ -56,7 +56,10 @@ abstract final class AppTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: colorScheme.onSurface,
-          side: BorderSide(color: colorScheme.outline, width: 2),
+          side: BorderSide(
+            color: colorScheme.outline,
+            width: AppSpacing.border,
+          ),
           textStyle: textTheme.titleSmall,
           padding: const EdgeInsets.symmetric(vertical: AppSpacing.lg),
           minimumSize: const Size.fromHeight(52),
@@ -81,15 +84,24 @@ abstract final class AppTheme {
         ),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: colorScheme.outline, width: 2),
+          borderSide: BorderSide(
+            color: colorScheme.outline,
+            width: AppSpacing.border,
+          ),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: colorScheme.outline, width: 2),
+          borderSide: BorderSide(
+            color: colorScheme.outline,
+            width: AppSpacing.border,
+          ),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          borderSide: BorderSide(color: colorScheme.secondary, width: 2),
+          borderSide: BorderSide(
+            color: colorScheme.secondary,
+            width: AppSpacing.border,
+          ),
         ),
       ),
 

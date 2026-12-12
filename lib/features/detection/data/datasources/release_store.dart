@@ -59,16 +59,21 @@ class ReleaseStore {
     final version = _installed(root);
     if (version == null) return null;
     final folder = Directory('${root.path}/$version');
-    final json = File('${folder.path}/manifest.json').readAsStringSync();
+    final json = await File('${folder.path}/manifest.json').readAsString();
     final files = ReleaseManifest.fromJson(
       jsonDecode(json) as Map<String, dynamic>,
     ).files;
-    Uint8List read(String role) =>
-        File('${folder.path}/${files[role]}').readAsBytesSync();
+    // Several MB each: reading them synchronously froze the UI.
+    Future<Uint8List> read(String role) =>
+        File('${folder.path}/${files[role]}').readAsBytes();
+    final (detector, classifier) = await (
+      read('detector'),
+      read('classifier'),
+    ).wait;
     return ReleaseFiles(
       manifestJson: json,
-      detector: read('detector'),
-      classifier: read('classifier'),
+      detector: detector,
+      classifier: classifier,
       version: version,
       downloaded: true,
     );

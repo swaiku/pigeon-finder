@@ -8,6 +8,7 @@ import 'package:pigeon_finder/app.dart';
 import 'package:pigeon_finder/core/error/failures.dart';
 import 'package:pigeon_finder/core/events/posts_changes.dart';
 import 'package:pigeon_finder/core/widgets/pf_button.dart';
+import 'package:pigeon_finder/features/auth/domain/repositories/auth_repository.dart';
 import 'package:pigeon_finder/features/map/domain/entities/map_post.dart';
 import 'package:pigeon_finder/features/map/domain/repositories/posts_repository.dart';
 import 'package:pigeon_finder/features/profile/domain/entities/level.dart';
@@ -18,6 +19,7 @@ import 'package:pigeon_finder/features/profile/presentation/bloc/profile_cubit.d
 import 'package:pigeon_finder/features/profile/presentation/pages/profile_page.dart';
 import 'package:pigeon_finder/l10n/app_localizations.dart';
 
+import '../../support/fake_auth_repository.dart';
 import '../../support/fake_profile_repository.dart';
 
 MapPost _post(
@@ -63,8 +65,14 @@ ProfileCubit _cubit(
   ProfileRepository profile,
   PostsRepository posts, {
   PostsChanges? changes,
+  AuthRepository? auth,
 }) {
-  final cubit = ProfileCubit(profile: profile, posts: posts, changes: changes);
+  final cubit = ProfileCubit(
+    profile: profile,
+    posts: posts,
+    auth: auth ?? FakeAuthRepository(),
+    changes: changes,
+  );
   addTearDown(cubit.close);
   return cubit;
 }
@@ -175,6 +183,20 @@ void main() {
   });
 
   group('ProfileCubit', () {
+    test('deleteAccount reports whether the server deleted it', () async {
+      final auth = FakeAuthRepository()
+        ..deleteFailure = const ServerFailure('500');
+      final cubit = _cubit(FakeProfileRepository(), _FakePosts([]), auth: auth);
+
+      expect(await cubit.deleteAccount(), isFalse);
+      expect(auth.isSignedIn, isTrue);
+
+      auth.deleteFailure = null;
+      expect(await cubit.deleteAccount(), isTrue);
+      expect(auth.deleted, isTrue);
+      expect(auth.isSignedIn, isFalse);
+    });
+
     test('load shows the profile and posts', () async {
       final posts = [_post('a', DateTime(2026, 11, 23))];
       final cubit = _cubit(FakeProfileRepository(), _FakePosts(posts));
@@ -245,6 +267,7 @@ void main() {
     final cubit = ProfileCubit(
       profile: FakeProfileRepository(),
       posts: _FakePosts([fresh]),
+      auth: FakeAuthRepository(),
     );
     await tester.pumpWidget(
       MaterialApp(

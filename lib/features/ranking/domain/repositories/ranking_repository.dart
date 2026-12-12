@@ -13,4 +13,8 @@ abstract interface class RankingRepository {
     RankingScope scope, {
     String? countryCode,
   });
+
+  /// City of the user's latest post, where [RankingScope.city] is centered;
+  /// null without a post or when it was not named.
+  Future<String?> getLatestPostCity();
 }

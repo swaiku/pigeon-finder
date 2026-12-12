@@ -91,13 +91,15 @@ class MapBloc extends Bloc<MapEvent, MapState> {
       // GPS off): fall back to the default center.
       LatLng? position;
       try {
-        position = await _location.getUserPosition();
+        position = await _location.getApproximateUserPosition();
       } on Failure {
         position = null;
       }
       final center = position ?? defaultMapCenter;
+      // Never throws, so it can run while the posts load.
+      final regionName = _regionName(center, state.regionLevel);
       final posts = await _fetchPosts(center);
-      final region = await _regionName(center, state.regionLevel);
+      final region = await regionName;
       emit(
         state.copyWith(
           status: MapStatus.success,

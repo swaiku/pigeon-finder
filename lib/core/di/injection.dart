@@ -160,6 +160,6 @@ Future<void> initDependencies() async {
     () => SupabaseProfileRepository(sl()),
   );
   sl.registerFactory(
-    () => ProfileCubit(profile: sl(), posts: sl(), changes: sl()),
+    () => ProfileCubit(profile: sl(), posts: sl(), auth: sl(), changes: sl()),
   );
 }

@@ -1,16 +1,14 @@
 import 'dart:math' as math;
 
 import 'package:latlong2/latlong.dart';
+import 'package:pigeon_finder/features/map/domain/entities/map_post.dart';
+import 'package:pigeon_finder/features/map/domain/repositories/posts_repository.dart';
 import 'package:uuid/uuid.dart';
-
-import '../../domain/entities/map_post.dart';
-import '../../domain/repositories/posts_repository.dart';
 
 /// In-memory stand-in for the Supabase-backed repository. Posts are made up
 /// around the requested position: the world is cut into small cells, each one
 /// seeded by its coordinates, so a given spot always holds the same posts.
 /// Walking away drops the posts left behind and reveals the ones ahead.
-/// Swap it in `injection.dart` once the real data source exists.
 class FakePostsRepository implements PostsRepository {
   /// Size of a cell, in degrees (about 550 m of latitude).
   static const _cellSize = 0.005;

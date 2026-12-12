@@ -12,6 +12,9 @@ class FakeLocationDataSource implements LocationDataSource {
   Future<LatLng> getCurrentPosition() async => position;
 
   @override
+  Future<LatLng> getApproximatePosition() => getCurrentPosition();
+
+  @override
   Future<bool> requestPermission() async => true;
 
   @override

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../../core/error/failures.dart';
+import '../../../../core/error/guard_remote.dart';
 import '../../../../core/events/posts_changes.dart';
 import '../../../map/domain/entities/region_level.dart';
 import '../../../map/domain/repositories/region_repository.dart';
@@ -27,6 +28,11 @@ class PostRepositoryImpl(
 
   @override
   Future<void> publish(NewPost post) async {
+    await guardRemote(() => _publish(post));
+    _changes.notify();
+  }
+
+  Future<void> _publish(NewPost post) async {
     final file = File(post.photoPath);
     try {
       if (await file.length() > maxPhotoBytes) {
@@ -63,32 +69,17 @@ class PostRepositoryImpl(
         countryCode: countryCode,
       );
       _uploadedPaths.remove(post.photoPath);
-    } on SocketException catch (e) {
-      throw NetworkFailure(e.message);
     } on StorageException catch (e) {
       if (e.statusCode == '413') throw PhotoTooLargeFailure(e.message);
-      throw ServerFailure(e.message);
+      rethrow;
     } on PostgrestException catch (e) {
       if (e.message.contains('rate_limit_exceeded')) {
         throw RateLimitFailure(e.message, _rateLimitWindow);
       }
-      throw ServerFailure(e.message);
-    } on AuthException catch (e) {
-      throw AuthFailure(e.message);
+      rethrow;
     } on FileSystemException catch (e) {
       throw ServerFailure('Could not read the photo: ${e.message}');
-    } on Failure {
-      rethrow;
-    } on Exception catch (e) {
-      // Offline errors reach us wrapped in the http client's exception.
-      final message = e.toString();
-      if (message.contains('SocketException') ||
-          message.contains('Failed host lookup')) {
-        throw NetworkFailure(message);
-      }
-      throw ServerFailure(message);
     }
-    _changes.notify();
   }
 
   /// Only labels the post: a missing name never blocks publishing.

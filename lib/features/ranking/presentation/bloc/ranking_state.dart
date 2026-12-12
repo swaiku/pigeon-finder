@@ -11,11 +11,14 @@ final class const RankingState({
   // [labels]: city and country names of the user's position, shown on the
   // scopes; null until the user was located.
 
-  /// Up to three best players, best first.
-  List<RankingEntry> get podium => entries.take(3).toList();
+  /// Places on the podium.
+  static const podiumSize = 3;
+
+  /// Up to [podiumSize] best players, best first.
+  List<RankingEntry> get podium => entries.take(podiumSize).toList();
 
   /// Players below the podium, the user's own row included.
-  List<RankingEntry> get others => entries.skip(3).toList();
+  List<RankingEntry> get others => entries.skip(podiumSize).toList();
 
   /// The user's own row, null until they have scored in this scope.
   RankingEntry? get me => entries.where((e) => e.isMe).firstOrNull;

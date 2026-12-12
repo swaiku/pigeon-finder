@@ -8,6 +8,9 @@ abstract interface class RankingRemoteDataSource {
     String? countryCode,
     required int limit,
   });
+
+  /// `city` of the user's latest visible post, null without one.
+  Future<String?> latestPostCity();
 }
 
 class const SupabaseRankingDataSource(final SupabaseClient _client)
@@ -23,5 +26,18 @@ class const SupabaseRankingDataSource(final SupabaseClient _client)
       params: {'scope': scope, 'country_iso': ?countryCode, 'lim': limit},
     );
     return rows.cast<Map<String, dynamic>>();
+  }
+
+  @override
+  Future<String?> latestPostCity() async {
+    final row = await _client
+        .from('posts')
+        .select('city')
+        .eq('user_id', _client.auth.currentUser!.id)
+        .isFilter('hidden_at', null)
+        .order('created_at', ascending: false)
+        .limit(1)
+        .maybeSingle();
+    return row?['city'] as String?;
   }
 }

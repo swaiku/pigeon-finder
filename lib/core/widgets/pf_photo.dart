@@ -1,10 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_motion.dart';
 import '../theme/app_spacing.dart';
 import 'pf_image_placeholder.dart';
 
-/// A photo loaded from [url], fading in over a [PfImagePlaceholder] that
+/// A photo loaded from [url] and kept on disk, fading in over a [PfImagePlaceholder] that
 /// stays visible while it loads or if it cannot be loaded.
 ///
 /// [child] is drawn on top of the photo. [cacheWidth] is the width, in
@@ -27,17 +28,15 @@ class const PfPhoto({
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.network(
-            url,
+          CachedNetworkImage(
+            imageUrl: url,
+            // Signed URLs change each session; the path before the token does
+            // not, and a stored photo never changes, so it is the disk key.
+            cacheKey: url.split('?').first,
             fit: BoxFit.cover,
-            cacheWidth: (cacheWidth * pixelRatio).round(),
-            frameBuilder: (_, image, frame, wasSynchronouslyLoaded) =>
-                AnimatedOpacity(
-                  opacity: frame == null && !wasSynchronouslyLoaded ? 0 : 1,
-                  duration: AppMotion.medium,
-                  child: image,
-                ),
-            errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            memCacheWidth: (cacheWidth * pixelRatio).round(),
+            fadeInDuration: AppMotion.medium,
+            errorWidget: (_, _, _) => const SizedBox.shrink(),
           ),
           ?child,
         ],

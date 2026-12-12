@@ -8,6 +8,7 @@ class FakeRankingRepository implements RankingRepository {
 
   Map<RankingScope, List<RankingEntry>> byScope;
   Failure? failure;
+  String? latestPostCity;
   final calls = <(RankingScope, String?)>[];
 
   @override
@@ -19,4 +20,7 @@ class FakeRankingRepository implements RankingRepository {
     if (failure case final f?) throw f;
     return byScope[scope] ?? const [];
   }
+
+  @override
+  Future<String?> getLatestPostCity() async => latestPostCity;
 }

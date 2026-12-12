@@ -1,9 +1,6 @@
-import 'dart:io';
-
 import 'package:latlong2/latlong.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../core/error/failures.dart';
+import '../../../../core/error/guard_remote.dart';
 import '../../domain/entities/map_post.dart';
 import '../../domain/repositories/posts_repository.dart';
 import '../datasources/posts_remote_data_source.dart';
@@ -55,39 +52,28 @@ class SupabasePostsRepository(final PostsRemoteDataSource _dataSource)
   /// failures.
   Future<List<MapPost>> _load(
     Future<List<Map<String, dynamic>>> Function() fetch,
-  ) async {
-    try {
-      final rows = await fetch();
-      final now = DateTime.now();
-      bool needsSigning(String path) {
-        final cached = _signedUrls[path];
-        return cached == null || now.difference(cached.signedAt) > _urlMaxAge;
-      }
-
-      final fresh = await _dataSource.signPhotoUrls([
-        for (final row in rows)
-          if (needsSigning(row['photo_path'] as String))
-            row['photo_path'] as String,
-      ]);
-      for (final MapEntry(:key, :value) in fresh.entries) {
-        _signedUrls[key] = (url: value, signedAt: now);
-      }
-      return [
-        for (final row in rows)
-          if (_signedUrls[row['photo_path']]?.url case final url?)
-            fromRow(row, url),
-      ];
-    } on SocketException catch (e) {
-      throw NetworkFailure(e.message);
-    } on PostgrestException catch (e) {
-      throw ServerFailure(e.message);
-    } on StorageException catch (e) {
-      throw ServerFailure(e.message);
-    } on Exception catch (e) {
-      // Offline errors reach us wrapped in the http client's exception.
-      throw NetworkFailure(e.toString());
+  ) => guardRemote(() async {
+    final rows = await fetch();
+    final now = DateTime.now();
+    bool needsSigning(String path) {
+      final cached = _signedUrls[path];
+      return cached == null || now.difference(cached.signedAt) > _urlMaxAge;
     }
-  }
+
+    final fresh = await _dataSource.signPhotoUrls([
+      for (final row in rows)
+        if (needsSigning(row['photo_path'] as String))
+          row['photo_path'] as String,
+    ]);
+    for (final MapEntry(:key, :value) in fresh.entries) {
+      _signedUrls[key] = (url: value, signedAt: now);
+    }
+    return [
+      for (final row in rows)
+        if (_signedUrls[row['photo_path']]?.url case final url?)
+          fromRow(row, url),
+    ];
+  });
 
   /// Maps a `posts_around` or `my_posts` row to a [MapPost].
   static MapPost fromRow(Map<String, dynamic> row, String photoUrl) => MapPost(

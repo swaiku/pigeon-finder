@@ -195,6 +195,23 @@ class AppLocalizationsFr extends AppLocalizations {
   String get profileSignOut => 'Se déconnecter';
 
   @override
+  String get profileDeleteAccount => 'Supprimer mon compte';
+
+  @override
+  String get profileDeleteAccountTitle => 'Supprimer ton compte ?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Tes posts, tes photos et ton score sont supprimés définitivement. Les photos que tu as accepté de partager pour entraîner l\'IA restent dans le jeu de données, sans ton nom.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Supprimer';
+
+  @override
+  String get profileDeleteAccountError =>
+      'Impossible de supprimer ton compte, réessaie.';
+
+  @override
   String get profileOnMapTitle => 'Sur la carte en ce moment';
 
   @override

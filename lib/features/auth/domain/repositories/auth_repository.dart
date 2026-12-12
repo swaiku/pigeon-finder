@@ -19,4 +19,8 @@ abstract interface class AuthRepository {
 
   /// Ends the session on this device, even when the server can't be reached.
   Future<void> signOut();
+
+  /// Deletes the account, its posts and photos for good, then signs out.
+  /// Throws a `Failure` when the server could not delete it.
+  Future<void> deleteAccount();
 }

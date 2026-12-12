@@ -1,9 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
-import '../../../../core/error/failures.dart';
+import '../../../../core/error/guard_remote.dart';
 import '../../domain/entities/profile.dart';
 import '../../domain/repositories/profile_repository.dart';
 import '../datasources/profile_remote_data_source.dart';
@@ -12,7 +11,7 @@ import '../datasources/profile_remote_data_source.dart';
 class const SupabaseProfileRepository(final ProfileRemoteDataSource _dataSource)
     implements ProfileRepository {
   @override
-  Future<Profile> getProfile() => _guard(() async {
+  Future<Profile> getProfile() => guardRemote(() async {
     final row = await _dataSource.profileRow();
     final avatarPath = row['avatar_path'] as String?;
     return Profile(
@@ -26,7 +25,7 @@ class const SupabaseProfileRepository(final ProfileRemoteDataSource _dataSource)
   });
 
   @override
-  Future<String> setAvatar(File photo) => _guard(() async {
+  Future<String> setAvatar(File photo) => guardRemote(() async {
     final old = (await _dataSource.profileRow())['avatar_path'] as String?;
     final path = await _dataSource.uploadAvatar(photo);
     try {
@@ -46,22 +45,6 @@ class const SupabaseProfileRepository(final ProfileRemoteDataSource _dataSource)
       await _dataSource.deleteAvatar(path);
     } on Exception catch (e) {
       debugPrint('Deleting the avatar $path failed: $e');
-    }
-  }
-
-  /// Runs [call], turning errors into failures.
-  static Future<T> _guard<T>(Future<T> Function() call) async {
-    try {
-      return await call();
-    } on SocketException catch (e) {
-      throw NetworkFailure(e.message);
-    } on PostgrestException catch (e) {
-      throw ServerFailure(e.message);
-    } on StorageException catch (e) {
-      throw ServerFailure(e.message);
-    } on Exception catch (e) {
-      // Offline errors reach us wrapped in the http client's exception.
-      throw NetworkFailure(e.toString());
     }
   }
 }

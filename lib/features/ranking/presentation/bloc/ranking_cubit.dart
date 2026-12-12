@@ -35,15 +35,18 @@ class RankingCubit extends Cubit<RankingState> {
   /// uses their latest post's.
   String? _countryCode;
 
-  /// Locates the user on first call, then loads the current scope; whether
-  /// it worked. A refresh that fails keeps the rows already shown.
+  /// Sets [_countryCode] and the labels, started by the first [load].
+  Future<void>? _located;
+
+  /// Loads the current scope and, on first call, locates the user meanwhile;
+  /// whether the scope loaded. A refresh that fails keeps the rows shown.
   Future<bool> load() async {
-    if (state.labels == null) {
-      final labels = await _locate();
-      if (isClosed) return false;
-      emit(state.copyWith(labels: labels));
-    }
-    return _fetch(state.scope);
+    _located ??= _locate().then((labels) {
+      if (!isClosed) emit(state.copyWith(labels: labels));
+    });
+    final loaded = await _fetch(state.scope);
+    await _located;
+    return loaded;
   }
 
   Future<bool> setScope(RankingScope scope) {
@@ -59,6 +62,8 @@ class RankingCubit extends Cubit<RankingState> {
       emit(state.copyWith(status: RankingStatus.loading));
     }
     try {
+      // Only the country scope needs the position, others skip the GPS wait.
+      if (scope == RankingScope.country) await _located;
       final entries = await _ranking.getLeaderboard(
         scope,
         countryCode: _countryCode,
@@ -78,14 +83,17 @@ class RankingCubit extends Cubit<RankingState> {
     }
   }
 
-  /// Reads the country code used to filter, and the city and
-  /// country names shown on the scopes. Each one may be missing.
+  /// Reads the country code used to filter, and the city and country names
+  /// shown on the scopes. Each one may be missing. The city is the latest
+  /// post's, where the server centers the ranking, not the current one.
   Future<Map<RankingScope, String>> _locate() async {
-    final position = await _orNull(_location.getUserPosition());
-    if (position == null) return const {};
-    final (code, city, country) = await (
+    final (city, position) = await (
+      _orNull(_ranking.getLatestPostCity()),
+      _orNull(_location.getApproximateUserPosition()),
+    ).wait;
+    if (position == null) return {RankingScope.city: ?city};
+    final (code, country) = await (
       _orNull(_regions.getCountryCode(position)),
-      _orNull(_regions.getRegionName(position, RegionLevel.city)),
       _orNull(_regions.getRegionName(position, RegionLevel.country)),
     ).wait;
     _countryCode = code;

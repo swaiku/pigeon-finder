@@ -193,6 +193,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get profileSignOut => 'Sign out';
 
   @override
+  String get profileDeleteAccount => 'Delete my account';
+
+  @override
+  String get profileDeleteAccountTitle => 'Delete your account?';
+
+  @override
+  String get profileDeleteAccountBody =>
+      'Your posts, photos and score are deleted for good. Photos you agreed to share for training the AI stay in the dataset, without your name.';
+
+  @override
+  String get profileDeleteAccountConfirm => 'Delete';
+
+  @override
+  String get profileDeleteAccountError =>
+      'Couldn\'t delete your account, try again.';
+
+  @override
   String get profileOnMapTitle => 'On the map right now';
 
   @override

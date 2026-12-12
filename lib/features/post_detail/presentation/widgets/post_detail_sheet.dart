@@ -484,7 +484,7 @@ class const _ReportButton({
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(AppSpacing.radiusButton),
-          border: Border.all(color: AppColors.trait, width: 2),
+          border: Border.all(color: AppColors.trait, width: AppSpacing.border),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,

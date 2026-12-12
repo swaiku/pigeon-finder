@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:latlong2/latlong.dart';
 
@@ -18,13 +19,38 @@ class const GeolocatorLocationDataSource() implements LocationDataSource {
   /// never answers, so give up and let the caller fall back.
   static const _fixTimeout = Duration(seconds: 5);
 
+  /// A known position older than this may be in another city.
+  static const _lastKnownMaxAge = Duration(minutes: 10);
+
   @override
   Future<LatLng> getCurrentPosition() async {
     await _ensureAccess();
+    return _fix(LocationAccuracy.high);
+  }
+
+  @override
+  Future<LatLng> getApproximatePosition() async {
+    await _ensureAccess();
+    Position? last;
+    try {
+      last = await Geolocator.getLastKnownPosition();
+    } on Exception catch (e) {
+      debugPrint('No last known position: $e');
+    }
+    if (last != null &&
+        DateTime.now().difference(last.timestamp) < _lastKnownMaxAge) {
+      return LatLng(last.latitude, last.longitude);
+    }
+    // Wi-Fi and cell towers answer in about a second, the GPS can take 5 s.
+    return _fix(LocationAccuracy.medium);
+  }
+
+  /// A new fix, once the access was checked.
+  Future<LatLng> _fix(LocationAccuracy accuracy) async {
     try {
       final p = await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
+        locationSettings: LocationSettings(
+          accuracy: accuracy,
           timeLimit: _fixTimeout,
         ),
       );

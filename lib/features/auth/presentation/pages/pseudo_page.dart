@@ -10,10 +10,9 @@ import '../../../../core/widgets/pf_checkbox_row.dart';
 import '../../../../core/widgets/pf_chip.dart';
 import '../../../../core/widgets/pf_text_field.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../domain/entities/auth_rules.dart';
 import '../bloc/onboarding_cubit.dart';
 import '../widgets/auth_scaffold.dart';
-
-final _pseudoPattern = RegExp(r'^[a-zA-Z0-9_]{3,30}$');
 
 class PseudoPage extends StatefulWidget {
   const PseudoPage({super.key});
@@ -35,7 +34,7 @@ class _PseudoPageState extends State<PseudoPage> {
 
   Future<void> _submit() async {
     final saved = await context.read<OnboardingCubit>().saveProfile(
-      pseudo: _controller.text.trim(),
+      pseudo: _controller.text,
       trainingConsent: _trainingConsent,
     );
     if (saved && mounted) context.go(AppRoutes.authLocation);
@@ -45,10 +44,11 @@ class _PseudoPageState extends State<PseudoPage> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context).textTheme;
-    final state = context.watch<OnboardingCubit>().state;
+    final cubit = context.watch<OnboardingCubit>();
+    final state = cubit.state;
     final ready =
         _acceptTerms &&
-        _pseudoPattern.hasMatch(_controller.text.trim()) &&
+        cubit.isValidPseudo(_controller.text) &&
         !state.isLoading;
     return AuthScaffold(
       leading: Align(
@@ -69,7 +69,7 @@ class _PseudoPageState extends State<PseudoPage> {
             controller: _controller,
             hintText: l10n.authPseudoHint,
             prefixText: '@  ',
-            maxLength: 30,
+            maxLength: AuthRules.pseudoMaxLength,
             autofocus: true,
             onChanged: (_) => setState(() {}),
           ),

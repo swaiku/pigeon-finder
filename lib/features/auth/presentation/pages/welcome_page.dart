@@ -21,11 +21,11 @@ class const WelcomePage({super.key}) extends StatelessWidget {
             children: [
               const SizedBox(height: AppSpacing.xxxl * 2),
               ClipRRect(
-                borderRadius: BorderRadius.circular(40),
+                borderRadius: BorderRadius.circular(AppSpacing.radiusHero),
                 child: Image.asset(
                   'assets/icon/icon.png',
-                  width: 150,
-                  height: 150,
+                  width: AppSpacing.hero,
+                  height: AppSpacing.hero,
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),

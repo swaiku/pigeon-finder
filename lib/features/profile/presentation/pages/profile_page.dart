@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/di/injection.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
@@ -20,7 +19,6 @@ import '../../../../core/widgets/pf_loading_indicator.dart';
 import '../../../../core/widgets/pf_photo.dart';
 import '../../../../core/widgets/pf_progress_bar.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../auth/domain/repositories/auth_repository.dart';
 import '../../../map/domain/entities/map_post.dart';
 import '../../../post_detail/presentation/widgets/post_detail_sheet.dart';
 import '../../domain/entities/profile.dart';
@@ -143,9 +141,15 @@ class const _Body({
           icon: Icons.logout,
           variant: PfButtonVariant.outline,
           onPressed: () async {
-            await sl<AuthRepository>().signOut();
+            await context.read<ProfileCubit>().signOut();
             if (context.mounted) context.go(AppRoutes.authWelcome);
           },
+        ),
+        const SizedBox(height: AppSpacing.md),
+        TextButton(
+          onPressed: () => _confirmDeleteAccount(context),
+          style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+          child: Text(l10n.profileDeleteAccount),
         ),
       ],
     );
@@ -211,6 +215,42 @@ class const _Header({
           ),
         ),
       ],
+    );
+  }
+}
+
+/// Asks for confirmation, then deletes the account and leaves the app's
+/// signed-in part.
+Future<void> _confirmDeleteAccount(BuildContext context) async {
+  final l10n = AppLocalizations.of(context)!;
+  final cubit = context.read<ProfileCubit>();
+  final messenger = ScaffoldMessenger.of(context);
+  final confirmed = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: Text(l10n.profileDeleteAccountTitle),
+      content: Text(l10n.profileDeleteAccountBody),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, false),
+          child: Text(
+            MaterialLocalizations.of(dialogContext).cancelButtonLabel,
+          ),
+        ),
+        TextButton(
+          onPressed: () => Navigator.pop(dialogContext, true),
+          style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+          child: Text(l10n.profileDeleteAccountConfirm),
+        ),
+      ],
+    ),
+  );
+  if (confirmed != true) return;
+  if (await cubit.deleteAccount()) {
+    if (context.mounted) context.go(AppRoutes.authWelcome);
+  } else {
+    messenger.showSnackBar(
+      SnackBar(content: Text(l10n.profileDeleteAccountError)),
     );
   }
 }
