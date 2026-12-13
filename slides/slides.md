@@ -6,21 +6,24 @@ author: Jérémy Prin, Michael Strefeler
 colorSchema: light
 fonts:
   provider: none
-transition: slide-left
-layout: center
-class: text-center
+transition: fade
 exportFilename: pigeon-finder
 ---
 
-<img src="/icon.png" class="w-32 h-32 mx-auto rounded-7 phone" style="border-width:0" />
-
-<div class="kicker mt-6">AdMoApp · 26-27</div>
-
-<h1 style="font-size:3.4rem;margin:.2rem 0 .6rem">Pigeon Finder</h1>
-
-<p class="muted" style="font-size:1.15rem">Le réseau social des pigeons de la ville</p>
-
-<p class="mt-8">Jérémy Prin · Michael Strefeler</p>
+<div class="h-full grid grid-cols-[1.3fr_1fr] items-center gap-10">
+<div>
+  <img src="/icon.png" class="w-20 h-20 rounded-5 mb-6" style="box-shadow:var(--shadow-float)" />
+  <h1 style="font-size:4.2rem;line-height:1;margin:0 0 .8rem">Pigeon Finder</h1>
+  <p class="lead" style="font-size:1.35rem!important">Photographier les pigeons de sa ville, les publier sur une carte partagée et marquer des points.</p>
+  <div class="flex items-center gap-3 mt-10">
+    <span class="pill">Jérémy Prin</span><span class="pill">Michael Strefeler</span>
+    <span class="muted" style="font-size:.9rem">AdMoApp · MSE 26-27</span>
+  </div>
+</div>
+<div class="flex justify-center">
+  <img src="/maquettes/carte.png" class="phone" style="height:27rem" />
+</div>
+</div>
 
 <!--
 [0:15] Bonjour, on vous présente Pigeon Finder, notre projet pour AdMoApp.
@@ -28,28 +31,24 @@ exportFilename: pigeon-finder
 
 ---
 
-<div class="kicker">01 · Contexte</div>
-
 # Une activité banale, rendue ludique
 
-<div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-2">
-<div>
+<p class="lead">On croise des pigeons tous les jours en ville. Personne ne les regarde. Pigeon Finder en fait un jeu.</p>
 
-On croise des pigeons tous les jours en ville. **Pigeon Finder** en fait un jeu :
-
-- on **photographie** les pigeons qu'on croise ;
-- la photo est publiée sur une **carte partagée** pendant 24 h ;
-- une **IA sur le téléphone** compte les pigeons, chaque pigeon rapporte des **points** ;
-- la photo rejoint ensuite le **Pigeondex**, la galerie du joueur.
-
-<p class="muted mt-4"><b>Public :</b> étudiants et jeunes adultes en ville, joueurs occasionnels.</p>
-
+<div class="route mt-10">
+  <div><div class="dot red">1</div><b>Photographier</b><span>les pigeons qu'on croise</span></div>
+  <div><div class="dot">2</div><b>Compter</b><span>l'IA du téléphone trouve les pigeons</span></div>
+  <div><div class="dot">3</div><b>Publier</b><span>sur la carte partagée, 24 h</span></div>
+  <div><div class="dot teal">4</div><b>Collectionner</b><span>la photo rejoint le Pigeondex</span></div>
 </div>
-<div class="flex flex-col gap-3">
-  <div class="card tint-danger"><h3>⚡ Rapide</h3><p>Publier en quelques secondes : ouvrir l'app, viser, valider.</p></div>
-  <div class="card tint-success"><h3>🛡️ Fiable</h3><p>Deux filtres : l'IA avant la publication, les signalements après.</p></div>
-  <div class="card tint-warning"><h3>🏆 Ludique</h3><p>Points, niveaux, badges et classements autour de soi.</p></div>
+
+<div class="grid grid-cols-[1.4fr_1fr] gap-8 mt-10 items-start">
+<div class="surface rows">
+  <div class="row"><b>Rapide</b><span>Ouvrir l'app, viser, valider : publié en quelques secondes.</span></div>
+  <div class="row"><b>Fiable</b><span>L'IA filtre avant la publication, les joueurs signalent après.</span></div>
+  <div class="row"><b>Ludique</b><span>Points, niveaux, badges et classements autour de soi.</span></div>
 </div>
+<p class="muted" style="margin:0;font-size:.95rem">Pour les étudiants et jeunes adultes en ville, des joueurs occasionnels qui ont un téléphone en poche.</p>
 </div>
 
 <!--
@@ -59,35 +58,33 @@ Trois objectifs du cahier des charges : rapide, fiable, ludique. Public : étudi
 
 ---
 
-<div class="kicker">01 · Contexte</div>
-
 # Principe du jeu
 
-<div class="grid grid-cols-3 gap-4 mt-2">
-  <div class="card">
-    <div class="big">1</div>
-    <h3 class="mt-2">Photographier</h3>
-    <p>Chaque pigeon dans le cadre rapporte <b class="mono">10 pts</b>, chaque like reçu <b class="mono">1 pt</b>.</p>
+<div class="grid grid-cols-[1.15fr_1fr] gap-8 mt-6 items-start">
+<div class="flex flex-col gap-4">
+  <div class="panel">
+    <div class="flex justify-between items-baseline"><h3>Le score</h3><span class="mono muted" style="font-size:.8rem">1 240 / 1 500</span></div>
+    <div class="bar mt-1 mb-4"><div style="width:82%"></div></div>
+    <div class="flex items-center gap-7 mb-2" style="padding-left:.2rem">
+      <div class="mpin"><i>×1</i></div>
+      <p style="margin:0">Chaque pigeon dans le cadre rapporte <b>10 pts</b>, chaque like reçu <b>1 pt</b>.</p>
+    </div>
+    <p class="muted" style="margin:0;font-size:.88rem">Les points font monter de niveau : Pigeonneau, Roucouleur, Grand Biset.</p>
   </div>
-  <div class="card">
-    <div class="big">24 h</div>
-    <h3 class="mt-2">Sur la carte</h3>
-    <p>Un anneau rouge autour de l'épingle se vide avec le temps. Ensuite, la photo reste dans le Pigeondex.</p>
-  </div>
-  <div class="card">
-    <div class="big">3</div>
-    <h3 class="mt-2">Signalements</h3>
-    <p>Si une photo sans pigeon passe l'IA, 3 joueurs différents suffisent à la masquer et à retirer ses points.</p>
+  <div class="surface rows">
+    <div class="row"><b style="min-width:6rem">24 h</b><span>Un anneau rouge autour de l'épingle se vide avec le temps. Ensuite, la photo reste dans le Pigeondex.</span></div>
+    <div class="row"><b style="min-width:6rem">3 signalements</b><span>Une photo sans pigeon passée à travers l'IA est masquée et perd ses points.</span></div>
   </div>
 </div>
-
-<h3 class="mt-6">Contexte et capteurs</h3>
-
-<div class="grid grid-cols-4 gap-3 mt-1">
-  <div class="card"><p><b>📷 Caméra</b><br>photo et analyse par l'IA</p></div>
-  <div class="card"><p><b>📍 GPS</b><br>position, carte centrée, ville et pays</p></div>
-  <div class="card"><p><b>🕒 Heure</b><br>expiration à 24 h, badge « lève-tôt »</p></div>
-  <div class="card"><p><b>📶 Réseau</b><br>erreurs claires, retours IA en file hors ligne</p></div>
+<div>
+  <h3>Contexte et capteurs</h3>
+  <div class="surface rows">
+    <div class="row"><b>Caméra</b><span>photo et analyse par l'IA</span></div>
+    <div class="row"><b>GPS</b><span>position, carte centrée, ville et pays</span></div>
+    <div class="row"><b>Heure</b><span>expiration à 24 h, badge « lève-tôt »</span></div>
+    <div class="row"><b>Réseau</b><span>erreurs claires, retours IA en file hors ligne</span></div>
+  </div>
+</div>
 </div>
 
 <!--
@@ -97,37 +94,33 @@ on utilise la caméra, le GPS, l'heure et l'état du réseau.
 
 ---
 
-<div class="kicker">02 · Conception</div>
-
 # Design system et maquettes
 
-<div class="grid grid-cols-[1fr_2.1fr] gap-8 mt-1">
+<div class="grid grid-cols-[1fr_1.75fr] gap-10 mt-4">
 <div>
-
-<h3>Couleurs : la ville et le pigeon</h3>
-<div class="flex gap-2 flex-wrap mt-2 mb-4">
-  <div class="w-10 h-10 rounded-full" style="background:var(--night)" title="night"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--pin)" title="pin"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--iridescent)" title="iridescent"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--grain)" title="grain"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--river)" title="river"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--park)" title="park"></div>
-  <div class="w-10 h-10 rounded-full" style="background:var(--pavement);border:1.5px solid var(--trait)" title="pavement"></div>
+  <p class="muted" style="margin:0 0 .9rem;font-size:.92rem">Toute la palette vient de l'icône : la carte, les parcs, la rivière, le cou irisé du pigeon, l'épingle.</p>
+  <div class="flex flex-col gap-2">
+    <div class="sw"><i style="background:var(--night)"></i><b>night</b><span>#1F3A5F</span></div>
+    <div class="sw"><i style="background:var(--pin)"></i><b>pin</b><span>#EE3350</span></div>
+    <div class="sw"><i style="background:var(--iridescent)"></i><b>iridescent</b><span>#2E9C8F</span></div>
+    <div class="sw"><i style="background:var(--grain)"></i><b>grain</b><span>#F6B93B</span></div>
+    <div class="sw"><i style="background:var(--river)"></i><b>river</b><span>#8EC3F2</span></div>
+    <div class="sw"><i style="background:var(--park)"></i><b>park</b><span>#BFDDA8</span></div>
+  </div>
+  <div class="mt-5" style="line-height:1.35">
+    <div style="font-family:Fredoka;font-weight:700;font-size:1.5rem">Fredoka, titres</div>
+    <div style="font-size:1rem">Nunito, texte courant</div>
+    <div class="mono" style="font-size:.9rem">JetBrains Mono, 1 240 pts</div>
+  </div>
+  <div class="pills mt-4"><span class="pill">Juge honnête</span><span class="pill locked">Lève-tôt</span></div>
 </div>
-
-<h3>Typographies</h3>
-<p style="font-family:Fredoka;font-weight:700;font-size:1.3rem;margin:.2rem 0">Fredoka · titres</p>
-<p style="margin:0">Nunito · texte courant</p>
-<p class="mono" style="margin:0 0 1rem">JetBrains Mono · 1 240 pts</p>
-
-<p class="muted" style="font-size:.82rem">Maquettes haute fidélité dans <b>Penpot</b>, puis composants <code>Pf*</code> recréés un à un dans Flutter.</p>
-
-</div>
-<div class="grid grid-cols-4 gap-3 items-start">
-  <img src="/maquettes/carte.png" class="phone" />
-  <img src="/maquettes/camera.png" class="phone" />
-  <img src="/maquettes/verif-especes.png" class="phone" />
-  <img src="/maquettes/profil.png" class="phone" />
+<div>
+  <div class="grid grid-cols-3 gap-4 items-start">
+    <img src="/maquettes/carte.png" class="phone" />
+    <img src="/maquettes/verif-especes.png" class="phone" />
+    <img src="/maquettes/classement.png" class="phone" />
+  </div>
+  <p class="muted mt-4" style="font-size:.88rem">Maquettes haute fidélité dans <b>Penpot</b>, puis chaque élément répété recréé en composant <code>Pf*</code> dans Flutter.</p>
 </div>
 </div>
 
@@ -135,41 +128,39 @@ on utilise la caméra, le GPS, l'heure et l'état du réseau.
 [0:45] Pas de wireframes : on est partis du design system pour dessiner directement en haute fidélité dans Penpot.
 La palette vient de l'icône : bleu nuit, rouge épingle, vert irisé du cou du pigeon, jaune grain.
 Chaque élément répété est devenu un composant Pf dans Flutter, l'app suit donc les maquettes.
+Les badges du profil : plein quand il est obtenu, en pointillés sinon. On réutilise ces formes dans ces slides.
 -->
 
 ---
 
-<div class="kicker">03 · Architecture</div>
-
 # Architecture et technologies
 
-<div class="grid grid-cols-[1fr_auto_1.5fr_auto_1.5fr] items-center gap-x-3 gap-y-4 mt-1">
-  <div class="box dashed"><b>Capteurs</b><code>camera</code>, <code>geolocator</code></div>
-  <div class="arrow">→</div>
-  <div class="box tint-danger" style="border-width:2.5px"><b>App Flutter</b>Android · iOS<br><code>flutter_bloc</code> · <code>go_router</code> · <code>get_it</code><br><code>flutter_map</code> + OpenStreetMap</div>
-  <div class="arrow">⇄<br>comptes, posts,<br>photos</div>
-  <div class="box tint-warning"><b>Supabase</b>Auth (code par e-mail)<br>PostgreSQL + PostGIS<br>Storage · Edge Functions</div>
+<div class="grid grid-cols-[1fr_6rem_1.25fr_6rem_1.25fr] items-center gap-y-5 mt-6">
+  <div class="node ghost"><b>Capteurs</b><code>camera</code> <code>geolocator</code></div>
+  <div class="link px-2">photo, position</div>
+  <div class="node panel"><b>App Flutter</b>Android · iOS<br><code>flutter_bloc</code> <code>go_router</code> <code>get_it</code><br><code>flutter_map</code> + OpenStreetMap</div>
+  <div class="link px-2">comptes, posts, photos</div>
+  <div class="node"><b>Supabase</b>Auth par code e-mail<br>PostgreSQL + PostGIS<br>Storage · Edge Functions</div>
   <div></div><div></div>
-  <div class="box tint-success"><b>2 modèles LiteRT</b>TensorFlow Lite, sur l'appareil</div>
-  <div class="arrow">⇄<br>modèles, retours</div>
-  <div class="box tint-slate"><b>pigeon-api</b> (projet piaf)<br>versions des modèles, télémétrie</div>
+  <div class="node"><b>2 modèles LiteRT</b>TensorFlow Lite, sur l'appareil</div>
+  <div class="link px-2">modèles, retours</div>
+  <div class="node"><b>pigeon-api</b>projet piaf : versions des modèles, télémétrie</div>
 </div>
 
-<div class="grid grid-cols-[1.5fr_1fr] gap-6 mt-6">
-<div class="card">
+<div class="grid grid-cols-[1.5fr_1fr] gap-8 mt-9 items-start">
+<div>
   <h3>Client : MVVM + Clean Architecture, par fonctionnalité</h3>
-  <div class="flex items-center gap-2 mt-2">
-    <div class="box tint-danger flex-1"><b>Présentation</b>pages, Cubit / Bloc</div>
-    <div class="arrow">→</div>
-    <div class="box tint-success flex-1" style="border-width:2.5px"><b>Domaine</b>entités, contrats<br>Dart pur</div>
-    <div class="arrow">←</div>
-    <div class="box tint-warning flex-1"><b>Données</b>Supabase, GPS,<br>LiteRT, API</div>
+  <div class="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center gap-3 mt-2">
+    <div class="node"><b>Présentation</b>pages, Cubit / Bloc</div>
+    <span class="link" style="font-size:1rem">→</span>
+    <div class="node panel"><b>Domaine</b>entités, contrats, Dart pur</div>
+    <span class="link" style="font-size:1rem">←</span>
+    <div class="node"><b>Données</b>Supabase, GPS, LiteRT, API</div>
   </div>
 </div>
-<div class="card">
+<div>
   <h3>Cubit partout, Bloc pour la carte</h3>
-  <p>La carte doit contrôler le rythme de ses événements : déplacement, GPS, rafraîchissement des posts.</p>
-  <p class="muted mt-2" style="font-size:.75rem">Aussi : Penpot, i18n FR/EN, GitHub Actions.</p>
+  <p class="muted" style="margin:0;font-size:.92rem">La carte doit contrôler le rythme de ses événements : déplacement, GPS, rafraîchissement des posts.</p>
 </div>
 </div>
 
@@ -179,30 +170,29 @@ pigeon-api, du projet piaf d'un autre cours, fournit les modèles et reçoit les
 Règle : ce qui doit être juste pour tous est sur le serveur, ce qui doit être rapide est sur le téléphone.
 Côté client : trois couches par fonctionnalité, les dépendances pointent vers le domaine. On peut changer Supabase ou le modèle
 sans toucher aux écrans, et tester un ViewModel sans réseau. Pas de mot de passe : un code par e-mail suffit.
+Aussi : Penpot, i18n FR/EN, GitHub Actions.
 -->
 
 ---
 
-<div class="kicker">03 · Backend</div>
-
 # Les règles du jeu vivent sur le serveur
 
-<p class="muted" style="margin-top:-.6rem">Le client n'est pas digne de confiance : une app modifiée pourrait s'attribuer des points.</p>
+<p class="lead">Une app modifiée pourrait s'attribuer des points. Le client n'est donc pas digne de confiance.</p>
 
-<div class="grid grid-cols-3 gap-4 mt-6">
-  <div class="card"><h3>🧮 Score</h3><p>Un <b>trigger</b> calcule les points à l'insertion (10 / pigeon) et refuse un 21<sup>e</sup> post dans l'heure.</p></div>
-  <div class="card"><h3>🚩 Modération</h3><p>Un seul like ou signalement par joueur. Au 3<sup>e</sup> signalement, un trigger masque le post et retire ses points.</p></div>
-  <div class="card"><h3>⏳ Expiration</h3><p>Pas de tâche planifiée : chaque lecture (<b>RLS</b>, Storage, requêtes) filtre les posts de plus de 24 h.</p></div>
+<div class="surface rows mt-6">
+  <div class="row"><b>Score</b><span>Un <b>trigger</b> calcule les points à l'insertion (10 par pigeon) et refuse un 21<sup>e</sup> post dans l'heure.</span></div>
+  <div class="row"><b>Modération</b><span>Un seul like ou signalement par joueur. Au 3<sup>e</sup> signalement, un trigger masque le post et retire ses points.</span></div>
+  <div class="row"><b>Expiration</b><span>Pas de tâche planifiée : chaque lecture (<b>RLS</b>, Storage, requêtes) ignore les posts de plus de 24 h.</span></div>
 </div>
 
-<h3 class="mt-8">Une publication, étape par étape</h3>
+<h3 class="mt-9">Une publication, étape par étape</h3>
 
-<div class="flex items-center gap-2 mt-2">
-  <div class="box tint-danger flex-1"><b>1. Upload</b>photo dans <code>photos</code></div><div class="arrow">→</div>
-  <div class="box tint-danger flex-1"><b>2. Insertion</b>dans <code>posts</code></div><div class="arrow">→</div>
-  <div class="box tint-warning flex-1"><b>3. Trigger</b>auteur, date, points, limite</div><div class="arrow">→</div>
-  <div class="box tint-warning flex-1"><b>4. RLS</b>post et photo au nom du joueur</div><div class="arrow">→</div>
-  <div class="box tint-success flex-1"><b>5. Carte</b>rechargée</div>
+<div class="route mt-3">
+  <div><div class="dot red">1</div><b>Upload</b><span>photo dans <code>photos</code></span></div>
+  <div><div class="dot">2</div><b>Insertion</b><span>dans <code>posts</code></span></div>
+  <div><div class="dot">3</div><b>Trigger</b><span>auteur, date, points, limite</span></div>
+  <div><div class="dot">4</div><b>RLS</b><span>post et photo au nom du joueur</span></div>
+  <div><div class="dot teal">5</div><b>Carte</b><span>rechargée</span></div>
 </div>
 
 <!--
@@ -214,26 +204,27 @@ par le client, sinon on pourrait retrouver où un autre joueur a publié. Deux E
 
 ---
 
-<div class="kicker">03 · IA embarquée</div>
-
 # Compter les pigeons sur le téléphone
 
-<div class="flex items-center gap-2 mt-2">
-  <div class="box">Photo<br><span class="muted">EXIF</span></div><div class="arrow">→</div>
-  <div class="box">Letterbox<br><span class="mono">512×512</span></div><div class="arrow">→</div>
-  <div class="box tint-success"><b>Détecteur</b>boîtes d'oiseaux</div><div class="arrow">→</div>
-  <div class="box">Recadrage<br><span class="mono">+15 %</span></div><div class="arrow">→</div>
-  <div class="box tint-success"><b>Classifieur</b>biset, ramier,<br>tourterelle, autre</div><div class="arrow">→</div>
-  <div class="box tint-danger"><b>N pigeons</b></div>
-</div>
-
-<div class="grid grid-cols-[1.6fr_1fr] gap-6 mt-6">
-<div class="flex flex-col gap-3">
-  <div class="card"><h3>Fidèle à la référence</h3><p>Pipeline réécrit en Dart depuis le script Python de piaf, testé contre lui sur PC et sur téléphone.</p></div>
-  <div class="card"><h3>Humain dans la boucle</h3><p>Le joueur retire d'une touche un oiseau qui n'est pas un pigeon. Ses corrections reviennent à piaf.</p></div>
+<div class="grid grid-cols-[1.7fr_1fr] gap-10 mt-4">
+<div>
+  <div class="route mt-4">
+    <div><div class="dot">1</div><b>Photo</b><span>orientation EXIF</span></div>
+    <div><div class="dot">2</div><b>Letterbox</b><span class="mono">512×512</span></div>
+    <div><div class="dot teal">3</div><b>Détecteur</b><span>boîtes d'oiseaux</span></div>
+    <div><div class="dot">4</div><b>Recadrage</b><span class="mono">+15 %</span></div>
+    <div><div class="dot teal">5</div><b>Classifieur</b><span>biset, ramier, tourterelle, autre</span></div>
+  </div>
+  <div class="flex gap-2 mt-6 justify-center">
+    <span class="chip solid">biset 96 %</span><span class="chip solid">biset 94 %</span><span class="chip solid warn">incertain 52 %</span>
+  </div>
+  <div class="grid grid-cols-2 gap-6 mt-8">
+    <div><h3>Fidèle à la référence</h3><p class="muted" style="margin:0;font-size:.92rem">Pipeline réécrit en Dart depuis le script Python de piaf, testé contre lui sur PC et sur téléphone.</p></div>
+    <div><h3>Humain dans la boucle</h3><p class="muted" style="margin:0;font-size:.92rem">Le joueur retire d'une touche un oiseau qui n'est pas un pigeon. Ses corrections reviennent à piaf.</p></div>
+  </div>
 </div>
 <div class="flex justify-center">
-  <img src="/maquettes/verif-especes.png" class="phone" style="height:16rem" />
+  <img src="/maquettes/verif-especes.png" class="phone" style="height:24rem" />
 </div>
 </div>
 
@@ -246,27 +237,34 @@ Si on a le temps : inférence dans un isolate, modèles mis à jour depuis pigeo
 
 ---
 
-<div class="kicker">04 · Tests</div>
-
 # Tests et qualité
 
-<div class="grid grid-cols-[1fr_1.5fr] gap-8 mt-1">
-<div class="flex flex-col gap-3">
-  <div class="card tint-danger"><div class="big">111</div><p class="mt-1">tests automatisés Flutter, avec de faux repositories écrits à la main</p></div>
-  <div class="card tint-success"><div class="big">2</div><p class="mt-1">tests de parité Dart ↔ Python : sur le PC et sur un vrai téléphone</p></div>
-  <div class="card tint-warning"><div class="big">RLS</div><p class="mt-1">tests SQL des règles de sécurité de la base</p></div>
+<p class="lead">Grâce aux couches, toute la logique se teste sans téléphone ni serveur.</p>
+
+<div class="grid grid-cols-[1.25fr_1fr] gap-8 mt-6 items-start">
+<div class="surface rows">
+  <div class="row"><b>ViewModels</b><span>états émis par chaque Cubit / Bloc, succès et erreurs</span></div>
+  <div class="row"><b>Domaine, widgets</b><span>temps restant d'un post, épingle de la carte</span></div>
+  <div class="row"><b>Données</b><span>Supabase, file de télémétrie, modèles, avec de faux repositories écrits à la main</span></div>
+  <div class="row"><b>IA</b><span>chaque étape, et parité Dart ↔ Python sur PC et sur téléphone</span></div>
+  <div class="row"><b>Base</b><span>tests SQL des règles RLS</span></div>
+  <div class="row"><b>Total</b><span>tests automatisés Flutter</span><span class="val">111</span></div>
 </div>
-<div class="flex flex-col gap-3">
-  <div class="card"><h3>Ce qui est testé</h3>
-    <ul>
-      <li><b>ViewModels</b> : états émis par chaque Cubit / Bloc, succès et erreurs</li>
-      <li><b>Domaine et widgets</b> : temps restant d'un post, épingle de la carte</li>
-      <li><b>Données</b> : réponses Supabase, file de télémétrie, téléchargement des modèles</li>
-      <li><b>IA</b> : chaque étape du pipeline</li>
-    </ul>
+<div class="flex flex-col gap-5">
+  <div class="panel">
+    <h3>À chaque pull request</h3>
+    <div class="pills mt-2">
+      <span class="pill" style="background:var(--paper);color:var(--night)">format</span>
+      <span class="pill" style="background:var(--paper);color:var(--night)">analyse stricte</span>
+      <span class="pill" style="background:var(--paper);color:var(--night)">tests + couverture</span>
+      <span class="pill" style="background:var(--paper);color:var(--night)">APK</span>
+    </div>
+    <p class="muted" style="margin:.8rem 0 0;font-size:.88rem">Sur <code>main</code> : release signée.</p>
   </div>
-  <div class="card"><h3>Intégration continue</h3><p>À chaque PR : format, analyse statique (avertissements refusés), tests + couverture, APK. Sur <code>main</code> : release signée.</p></div>
-  <div class="card dashed"><h3>Tests utilisateurs</h3><p>L'application a été testée à la main par nous deux, sur nos téléphones. Les tests SUS prévus au cahier des charges n'ont pas été réalisés.</p></div>
+  <div>
+    <span class="pill locked">Tests SUS</span>
+    <p class="muted" style="margin:.5rem 0 0;font-size:.92rem">Prévus au cahier des charges, pas réalisés. L'app a été testée à la main par nous deux, sur nos téléphones.</p>
+  </div>
 </div>
 </div>
 
@@ -276,40 +274,61 @@ Soyons honnêtes sur les tests utilisateurs : on n'a pas eu le temps de faire le
 -->
 
 ---
-layout: center
----
 
-<div class="kicker text-center">05 · Démo</div>
-
-<video :src="'/demo.mp4'" poster="/maquettes/carte.png" controls class="phone mx-auto" style="height:25rem"></video>
-
-<p class="muted text-center mt-3" style="font-size:.8rem">Vidéo de démonstration : publier une photo, vérification par l'IA, carte, détail, Pigeondex et classement.</p>
+<div class="h-full flex flex-col items-center justify-center gap-8">
+  <div class="fab" style="width:5rem;height:5rem"></div>
+  <h1 style="font-size:7rem;margin:0">Démo</h1>
+</div>
 
 <!--
-[≤ 3:00] Lancer la vidéo. Parcours : carte → bouton central → photo → vérification IA → publication → épingle sur la carte → détail, like → Pigeondex → classement et profil.
+[≤ 3:00] Passer sur le téléphone pour la démo en direct. Parcours : carte → bouton central → photo → vérification IA → publication → épingle sur la carte → détail, like → Pigeondex → classement et profil.
 -->
 
 ---
 
-<div class="kicker">06 · Bilan</div>
-
 # Bilan
 
-<div class="grid grid-cols-3 gap-4 mt-1">
-  <div class="card tint-success"><div class="big" style="color:var(--success)">MVP</div><p class="mt-1">entièrement réalisé : auth, carte 24 h, caméra, détail, likes, signalements, points, Pigeondex, profil, FR/EN, erreurs</p></div>
-  <div class="card tint-warning"><div class="big" style="color:var(--warning)">3 / 6</div><p class="mt-1">extensions : classements, niveaux et badges, IA sur l'appareil</p></div>
-  <div class="card"><div class="big" style="color:var(--mist);font-family:Fredoka">À venir</div><p class="mt-1">notifications de proximité, mode sombre, publication hors ligne, réentraîner le modèle avec les retours</p></div>
+<div class="grid grid-cols-[1.25fr_1fr] gap-10 mt-4">
+<div>
+  <h3 style="color:var(--success)">✓ Réalisé</h3>
+  <p class="muted" style="margin:.2rem 0 .4rem;font-size:.9rem"><b style="color:var(--night)">Tout le MVP</b></p>
+  <div class="pills">
+    <span class="pill">Auth</span><span class="pill">Carte 24 h</span><span class="pill">Caméra</span><span class="pill">Détail</span><span class="pill">Likes</span><span class="pill">Signalements</span><span class="pill">Points</span><span class="pill">Pigeondex</span><span class="pill">Profil</span><span class="pill">FR / EN</span><span class="pill">Erreurs</span>
+  </div>
+  <p class="muted" style="margin:1rem 0 .4rem;font-size:.9rem"><b style="color:var(--night)">3 extensions sur 6</b></p>
+  <div class="pills">
+    <span class="pill">Classements</span><span class="pill">Niveaux et badges</span><span class="pill">IA sur l'appareil</span>
+  </div>
+  <div class="mt-8"><h3 style="color:var(--mist)">Non réalisé</h3></div>
+  <div class="pills">
+    <span class="pill locked">Notifications de proximité</span><span class="pill locked">Mode sombre</span><span class="pill locked">Flutter Web</span>
+  </div>
+</div>
+<div>
+  <h3>Écarts assumés</h3>
+  <div class="surface rows">
+    <div class="row"><b style="min-width:5.5rem">IA</b><span>Détecteur + classifieur au lieu d'un classifieur seul, pour compter les pigeons.</span></div>
+    <div class="row"><b style="min-width:5.5rem">Refus</b><span>Au lieu de contester, le joueur retire les oiseaux qui ne sont pas des pigeons.</span></div>
+    <div class="row"><b style="min-width:5.5rem">Classement</b><span>2 km, 20 km, pays, monde au lieu de quartier et ville, pour ne pas révéler où les autres publient.</span></div>
+  </div>
+</div>
 </div>
 
-<h3 class="mt-6">Écarts assumés par rapport au cahier des charges</h3>
+<!--
+[0:30] Tout le MVP et trois extensions sur six. Pas faits : notifications de proximité, mode sombre, Flutter Web.
+Les écarts sont des choix, pas des manques : chacun est justifié dans le rapport.
+À venir aussi : publication hors ligne, réentraîner le modèle avec les retours des joueurs.
+-->
 
-- **IA** : un détecteur + un classifieur au lieu d'un seul classifieur, pour compter les pigeons.
-- **Refus de l'IA** : au lieu de contester, le joueur retire les oiseaux qui ne sont pas des pigeons.
-- **Classements** : 2 km / 20 km / pays / monde au lieu de quartier / ville, pour ne pas révéler où les autres publient.
+---
 
-<div class="text-center mt-6" style="font-family:Fredoka;font-size:1.8rem;font-weight:700">Merci ! Des questions ?</div>
+<div class="h-full flex flex-col items-center justify-center text-center">
+  <img src="/icon.png" class="w-24 h-24 rounded-6 mb-8" style="box-shadow:var(--shadow-float)" />
+  <h1 style="font-size:5rem;margin:0 0 1rem">Merci</h1>
+  <p class="lead" style="font-size:1.5rem!important;margin:0 auto">Des questions ?</p>
+  <div class="flex gap-3 mt-10"><span class="pill">Jérémy Prin</span><span class="pill">Michael Strefeler</span></div>
+</div>
 
 <!--
-[0:30] Tout le MVP et trois extensions. Les écarts sont des choix, pas des manques : chacun est justifié dans le rapport.
 Merci, on prend vos questions.
 -->
