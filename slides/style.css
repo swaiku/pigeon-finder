@@ -1,0 +1,80 @@
+/* Thème repris du design system de l'app (lib/core/theme/app_colors.dart, app_typography.dart). */
+@font-face { font-family: 'Fredoka'; src: url('/fonts/Fredoka-Variable.ttf') format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/Nunito-Variable.ttf') format('truetype'); font-weight: 200 1000; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/JetBrainsMono-Variable.ttf') format('truetype'); font-weight: 100 800; }
+
+:root {
+  --night: #1F3A5F;
+  --pin: #EE3350;
+  --iridescent: #2E9C8F;
+  --feather: #7A5A9C;
+  --grain: #F6B93B;
+  --river: #8EC3F2;
+  --park: #BFDDA8;
+  --pavement: #F3EDE1;
+  --cream: #FBF7EF;
+  --paper: #FFFDF8;
+  --trait: #E3DACB;
+  --mist: #5C6F8A;
+  --success-bg: #DDF1EC;
+  --success: #1F7A6F;
+  --danger-bg: #FDE3E7;
+  --warning-bg: #FFF3D6;
+  --warning: #8A5A00;
+  --slate-bg: #E4E9F2;
+}
+
+.slidev-layout {
+  background: var(--cream);
+  color: var(--night);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  padding: 2.2rem 3rem;
+}
+
+.slidev-layout h1,
+.slidev-layout h2,
+.slidev-layout h3 {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--night);
+  font-weight: 700;
+}
+.slidev-layout h1 { font-size: 2.1rem; line-height: 1.1; margin-bottom: 1.2rem; }
+.slidev-layout h1 + p { opacity: 1; }
+.slidev-layout h3 { font-size: 1.05rem; font-weight: 600; margin: 0 0 .3rem; }
+.slidev-layout p, .slidev-layout li { font-size: .95rem; line-height: 1.45; }
+.slidev-layout strong { font-weight: 800; }
+.slidev-layout code { font-family: 'JetBrains Mono', monospace; font-size: .85em; background: var(--pavement); color: var(--night); padding: .05em .3em; border-radius: 4px; }
+
+/* Petite étiquette au-dessus du titre, comme les overlines mono de l'app. */
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--pin); margin-bottom: .2rem; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.muted { color: var(--mist); }
+.pin { color: var(--pin); }
+
+/* Cartes arrondies, comme PfCard. */
+.card { background: var(--paper); border: 1.5px solid var(--trait); border-radius: 18px; padding: .9rem 1.1rem; }
+.card p, .card li { font-size: .85rem; margin: 0; }
+.card ul { margin: 0; padding-left: 1.1rem; }
+.chip { display: inline-block; font-size: .72rem; font-weight: 800; padding: .15rem .6rem; border-radius: 999px; background: var(--pavement); color: var(--night); margin: .1rem .15rem .1rem 0; }
+.dashed { border-style: dashed; background: transparent; }
+
+.big { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 2rem; color: var(--pin); line-height: 1; }
+
+/* Diagrammes en boîtes. */
+.box { border: 1.5px solid var(--night); border-radius: 12px; padding: .5rem .7rem; text-align: center; font-size: .8rem; line-height: 1.3; background: var(--paper); }
+.box b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .95rem; display: block; }
+.arrow { color: var(--mist); font-size: .7rem; text-align: center; font-weight: 800; }
+
+/* Maquettes : téléphone arrondi. */
+.phone { border-radius: 18px; border: 3px solid var(--night); box-shadow: 0 6px 18px rgba(31, 58, 95, .18); }
+
+table { font-size: .85rem; }
+th { font-family: 'Fredoka', sans-serif; font-weight: 600; color: var(--night); border-bottom: 2px solid var(--pin) !important; }
+td { border-bottom: 1px solid var(--trait) !important; }
+
+/* Teintes d'état, après .card et .box pour les surcharger. */
+.tint-danger { background: var(--danger-bg); }
+.tint-success { background: var(--success-bg); }
+.tint-warning { background: var(--warning-bg); }
+.tint-slate { background: var(--slate-bg); }

@@ -1,0 +1,17 @@
+{
+  "name": "pigeon-finder-slides",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "slidev --open",
+    "export": "slidev export --timeout 60000"
+  },
+  "dependencies": {
+    "@slidev/cli": "^53.3.0",
+    "@slidev/theme-default": "latest",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "playwright-chromium": "^1.66.0"
+  }
+}
