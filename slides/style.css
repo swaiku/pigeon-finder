@@ -1,0 +1,123 @@
+/* Thème repris du design system de l'app (lib/core/theme/app_colors.dart, app_spacing.dart, app_typography.dart). */
+@font-face { font-family: 'Fredoka'; src: url('/fonts/Fredoka-Variable.ttf') format('truetype'); font-weight: 300 700; }
+@font-face { font-family: 'Nunito'; src: url('/fonts/Nunito-Variable.ttf') format('truetype'); font-weight: 200 1000; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/fonts/JetBrainsMono-Variable.ttf') format('truetype'); font-weight: 100 800; }
+
+:root {
+  --night: #1F3A5F;
+  --pin: #EE3350;
+  --iridescent: #2E9C8F;
+  --feather: #7A5A9C;
+  --grain: #F6B93B;
+  --river: #8EC3F2;
+  --park: #BFDDA8;
+  --pavement: #F3EDE1;
+  --cream: #FBF7EF;
+  --paper: #FFFDF8;
+  --trait: #E3DACB;
+  --mist: #5C6F8A;
+  --divider: #F1EBDD;
+  --track: #EDE5D4;
+  --success-bg: #DDF1EC;
+  --success: #1F7A6F;
+  --warning-bg: #FFF3D6;
+  --warning: #8A5A00;
+  /* AppSpacing.shadowCard / shadowFloating / shadowFab */
+  --shadow-card: 0 1px 3px rgba(31, 58, 95, .08);
+  --shadow-float: 0 4px 14px rgba(31, 58, 95, .14);
+  --shadow-fab: 0 8px 18px rgba(238, 51, 80, .4);
+}
+
+.slidev-layout {
+  background: var(--cream);
+  color: var(--night);
+  font-family: 'Nunito', sans-serif;
+  font-weight: 600;
+  padding: 2.4rem 3.2rem;
+}
+
+.slidev-layout h1, .slidev-layout h2, .slidev-layout h3 { font-family: 'Fredoka', sans-serif; color: var(--night); font-weight: 700; }
+.slidev-layout h1 { font-size: 2.3rem; line-height: 1.08; margin: 0 0 .5rem; text-wrap: balance; }
+.slidev-layout h3 { font-size: 1.1rem; font-weight: 600; margin: 0 0 .4rem; }
+.slidev-layout p, .slidev-layout li { font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.slidev-layout strong, .slidev-layout b { font-weight: 800; }
+.slidev-layout code { font-family: 'JetBrains Mono', monospace; font-size: .82em; background: var(--pavement); color: var(--night); padding: .05em .3em; border-radius: 6px; }
+.lead { font-size: 1.15rem !important; color: var(--mist); max-width: 34rem; margin-top: 0; }
+.mono { font-family: 'JetBrains Mono', monospace; }
+.muted { color: var(--mist); }
+
+/* Surface blanche sans bordure, comme PfCard (radiusCard 18 + shadowCard). */
+.surface { background: var(--paper); border-radius: 18px; box-shadow: var(--shadow-card); }
+
+/* Panneau bleu nuit, comme la carte de niveau du profil et le podium (radiusPanel 20). */
+.panel { background: var(--night); color: var(--paper); border-radius: 20px; padding: 1.1rem 1.3rem; }
+.panel h3, .panel b { color: var(--paper); }
+.panel .muted { color: #B9C4D6; }
+
+/* Lignes de liste, comme la liste d'espèces de la vérification et le classement. */
+.rows { padding: .2rem 1.1rem; }
+.row { display: flex; align-items: baseline; gap: 1rem; padding: .62rem 0; border-bottom: 1.5px solid var(--divider); }
+.row:last-child { border-bottom: 0; }
+.row > b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.02rem; min-width: 7.5rem; }
+.row > span { font-size: .9rem; line-height: 1.4; color: var(--mist); flex: 1; }
+.row > .val { flex: none; font-family: 'Fredoka', sans-serif; font-weight: 700; color: var(--iridescent); }
+.row > .val.warn { color: var(--grain); }
+.row > .val.pin { color: var(--pin); }
+
+/* Badges du profil : plein = obtenu, pointillés = pas encore. */
+.pills { display: flex; flex-wrap: wrap; gap: .45rem; }
+.pill { display: inline-block; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .82rem; padding: .42rem .9rem; border-radius: 14px; background: var(--night); color: var(--paper); }
+.pill.locked { background: transparent; color: var(--mist); border: 2px dashed var(--trait); }
+
+/* Chips d'état (PfStatusChip), comme « biset 96 % ». */
+.chip { display: inline-block; font-weight: 800; font-size: .78rem; padding: .18rem .7rem; border-radius: 14px; background: var(--success-bg); color: var(--success); }
+.chip.warn { background: var(--warning-bg); color: var(--warning); }
+.chip.solid { background: var(--iridescent); color: var(--paper); }
+.chip.solid.warn { background: var(--grain); color: var(--night); }
+
+/* Épingle de la carte : anneau rouge + badge de compte bleu nuit. */
+.mpin { position: relative; width: 2.6rem; height: 2.6rem; border-radius: 50%; border: 4px solid var(--pin); background: var(--feather); box-shadow: var(--shadow-float); flex: none; }
+.mpin.blue { background: #7182A6; }
+.mpin.teal { background: #5E9A92; }
+.mpin > i { position: absolute; top: -.55rem; right: -.95rem; font-style: normal; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: .7rem; line-height: 1; padding: .2rem .38rem; border-radius: 10px; background: var(--night); color: var(--paper); border: 2px solid var(--paper); white-space: nowrap; }
+
+/* Bouton central rouge (FAB). */
+.fab { width: 3.4rem; height: 3.4rem; border-radius: 50%; background: var(--pin); border: 4px solid var(--paper); box-shadow: var(--shadow-fab); flex: none; }
+
+/* Barre de progression du niveau (PfProgressBar). */
+.bar { height: .55rem; border-radius: 6px; background: rgba(255, 253, 248, .22); overflow: hidden; }
+.bar.light { background: var(--track); }
+.bar > div { height: 100%; border-radius: 6px; background: var(--pin); }
+
+/* Contrôle segmenté du classement (PfSegmentedControl). */
+.seg { display: inline-flex; background: var(--track); border-radius: 16px; padding: .25rem; gap: .15rem; }
+.seg > span { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .85rem; padding: .3rem .85rem; border-radius: 13px; color: var(--mist); }
+.seg > span.on { background: var(--paper); color: var(--night); box-shadow: var(--shadow-card); }
+
+/* Trajet : étapes reliées par une route, comme les rues de la carte. */
+.route { display: flex; align-items: flex-start; position: relative; }
+.route::before { content: ''; position: absolute; left: 1.2rem; right: 1.2rem; top: 1.1rem; height: 6px; border-radius: 3px; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--trait); }
+.route > div { flex: 1; position: relative; text-align: center; padding: 0 .3rem; }
+.route .dot { width: 2.2rem; height: 2.2rem; margin: 0 auto .5rem; border-radius: 50%; background: var(--paper); border: 3px solid var(--night); display: grid; place-items: center; font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: .9rem; }
+.route .dot.red { border-color: var(--pin); background: var(--pin); color: var(--paper); }
+.route .dot.teal { border-color: var(--iridescent); background: var(--iridescent); color: var(--paper); }
+.route b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .95rem; display: block; }
+.route span { font-size: .8rem; color: var(--mist); line-height: 1.3; display: block; }
+
+/* Nœuds de diagramme. */
+.node { background: var(--paper); border-radius: 16px; box-shadow: var(--shadow-card); padding: .7rem .9rem; font-size: .82rem; line-height: 1.45; color: var(--mist); }
+.node b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 1.02rem; color: var(--night); display: block; margin-bottom: .1rem; }
+.node.panel { background: var(--night); color: #B9C4D6; }
+.node.panel b { color: var(--paper); }
+.node.ghost { background: transparent; box-shadow: none; border: 2px dashed var(--trait); }
+.link { color: var(--mist); font-size: .72rem; font-weight: 700; text-align: center; line-height: 1.3; }
+.link::before { content: ''; display: block; height: 2px; background: var(--trait); margin: 0 auto .3rem; width: 100%; }
+
+/* Maquettes dans un téléphone (radiusHero 40 réduit à l'échelle). */
+.phone { border-radius: 22px; border: 4px solid var(--night); box-shadow: var(--shadow-float); background: var(--paper); }
+
+/* Swatches du design system. */
+.sw { display: flex; align-items: center; gap: .6rem; }
+.sw > i { width: 1.7rem; height: 1.7rem; border-radius: 50%; flex: none; }
+.sw > b { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: .9rem; min-width: 4.6rem; }
+.sw > span { font-family: 'JetBrains Mono', monospace; font-size: .72rem; color: var(--mist); }
