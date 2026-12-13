@@ -1,3 +1,230 @@
+## v1.0.0 (13-12-2026)
+
+### ♻️ Refactoring
+
+- Map Supabase errors to failures in one place
+
+The five repositories each copied the mapping and had drifted: four of
+them reported any error, a parsing bug included, as being offline. Only a
+lost connection is now a NetworkFailure. ([cbc887a](https://github.com/swaiku/pigeon-finder/commit/cbc887ad8df590f19822b0c6442dea303a670d52))
+- Validate the sign-up inputs in the cubit, from rules in the domain
+
+The pseudo, email and code rules lived in the pages, and the pseudo length
+was written twice next to the database constraint. ([306f339](https://github.com/swaiku/pigeon-finder/commit/306f339eb3533e25e4a820357cdc24386f9267dc))
+- Name the sizes left as raw numbers in the views
+
+Uses the AppSpacing tokens or a named constant instead. The email page gap
+above the button goes from 22 to the 24 px token, and the delete-account
+buttons use AppColors.danger like the other error texts. ([323346e](https://github.com/swaiku/pigeon-finder/commit/323346e066370a2db1bd29e8b0a81e290d39443d))
+
+### ✨ Features
+
+- Speed up the map and ranking loads, name the ranking city after the latest post
+
+The map and ranking start from a recent or coarse position instead of
+waiting up to 5 s for a GPS fix, the ranking no longer waits for the
+position outside the country scope, and photos are cached on disk.
+The city tab of the ranking now names the city of the user's latest post,
+where the server centers it, instead of the current GPS city. ([d5b5f7c](https://github.com/swaiku/pigeon-finder/commit/d5b5f7c385e6967e701743223bb029a18831ec07))
+- Let users delete their account from the profile
+
+The delete-account function existed but nothing called it: the stores and
+the GDPR require deleting the account from inside the app. Signing out
+also goes through the ProfileCubit now instead of the page reaching for
+the repository. ([65beb25](https://github.com/swaiku/pigeon-finder/commit/65beb25284b52dfefcdbb1e050e0cc76b0a19a9a))
+- Read the telemetry queue and the models without blocking the UI
+
+The queue, up to 2000 events, was read and rewritten synchronously on each
+analysis, and the models (several MB) when the camera opened. ([ded24c7](https://github.com/swaiku/pigeon-finder/commit/ded24c7059c39b41e5dcd395533714ca8f6a8000))
+
+### 🐛 Bug Fixes
+
+- Grant service_role its table rights so dataset-sync and delete-account work (#63) ([b507b38](https://github.com/swaiku/pigeon-finder/commit/b507b3865a1a172f026c1967de5a17b162d190bf))
+
+### 👷 CI
+
+- Run the database tests in CI ([d3f89ad](https://github.com/swaiku/pigeon-finder/commit/d3f89ad0a2127d8ab93c287cbc7e88321568c11f))
+- Bump supabase/setup-cli from 1 to 3 in the actions group
+
+Bumps the actions group with 1 update: [supabase/setup-cli](https://github.com/supabase/setup-cli).
+
+
+Updates `supabase/setup-cli` from 1 to 3
+- [Release notes](https://github.com/supabase/setup-cli/releases)
+- [Commits](https://github.com/supabase/setup-cli/compare/v1...v3)
+
+---
+updated-dependencies:
+- dependency-name: supabase/setup-cli
+  dependency-version: '3'
+  dependency-type: direct:production
+  update-type: version-update:semver-major
+  dependency-group: actions
+...
+
+Signed-off-by: dependabot[bot] <support@github.com> ([0aa8ac8](https://github.com/swaiku/pigeon-finder/commit/0aa8ac8d324915b7d17cee446c42629c585ce0f4))
+
+### 📝 Documentation
+
+- Add the project report and the requirements spec in Typst (#64)
+
+* 📝 Add the project report and the requirements spec in Typst
+
+* 📝 Rework the report around design and process, add mockups, diagrams and planning
+
+* :memo: small changes + add my AI usage
+
+---------
+
+Co-authored-by: Swaiku <prin.jeremy@protonmail.ch> ([3779908](https://github.com/swaiku/pigeon-finder/commit/377990897f775cdf198a5009b3db92e00d2808eb))
+
+### 📦 Build & Dependencies
+
+- Bump org.jetbrains.kotlin.android (#67)
+
+Bumps the gradle group in /android with 1 update: [org.jetbrains.kotlin.android](https://github.com/JetBrains/kotlin).
+
+
+Updates `org.jetbrains.kotlin.android` from 2.4.21 to 2.5.0
+- [Release notes](https://github.com/JetBrains/kotlin/releases)
+- [Changelog](https://github.com/JetBrains/kotlin/blob/master/ChangeLog.md)
+- [Commits](https://github.com/JetBrains/kotlin/compare/v2.4.21...v2.5.0)
+
+---
+updated-dependencies:
+- dependency-name: org.jetbrains.kotlin.android
+  dependency-version: 2.5.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: gradle
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> ([e2e9ecb](https://github.com/swaiku/pigeon-finder/commit/e2e9ecb7114ae55e94ff0fffa4ba35c635b2e966))
+- Bump the pub-minor-patch group with 9 updates (#68)
+
+Bumps the pub-minor-patch group with 9 updates:
+
+| Package | From | To |
+| --- | --- | --- |
+| [bloc_concurrency](https://github.com/felangel/bloc/tree/master/packages) | `0.3.1` | `0.3.2` |
+| [bloc_test](https://github.com/felangel/bloc/tree/master/packages) | `10.0.1` | `10.0.2` |
+| [flutter_bloc](https://github.com/felangel/bloc/tree/master/packages) | `9.1.2` | `9.1.3` |
+| [flutter_litert](https://github.com/google-ai-edge/flutter_litert) | `4.2.0` | `4.3.0` |
+| [flutter_map](https://github.com/fleaflet/flutter_map) | `8.3.2` | `8.4.0` |
+| [geocoding](https://github.com/baseflow/flutter-geocoding) | `5.0.1` | `5.1.0` |
+| [geolocator](https://github.com/baseflow/flutter-geolocator) | `14.1.2` | `14.2.0` |
+| [go_router](https://github.com/flutter/packages/tree/main/packages) | `18.1.5` | `18.2.0` |
+| [material_ui](https://github.com/flutter/packages/tree/main/packages) | `1.12.0` | `1.13.0` |
+
+
+Updates `bloc_concurrency` from 0.3.1 to 0.3.2
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/bloc_concurrency-v0.3.2/packages)
+
+Updates `bloc_test` from 10.0.1 to 10.0.2
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/bloc_test-v10.0.2/packages)
+
+Updates `flutter_bloc` from 9.1.2 to 9.1.3
+- [Release notes](https://github.com/felangel/bloc/releases)
+- [Commits](https://github.com/felangel/bloc/commits/flutter_bloc-v9.1.3/packages)
+
+Updates `flutter_litert` from 4.2.0 to 4.3.0
+- [Release notes](https://github.com/google-ai-edge/flutter_litert/releases)
+- [Changelog](https://github.com/google-ai-edge/flutter_litert/blob/main/CHANGELOG.md)
+- [Commits](https://github.com/google-ai-edge/flutter_litert/commits/v4.3.0)
+
+Updates `flutter_map` from 8.3.2 to 8.4.0
+- [Release notes](https://github.com/fleaflet/flutter_map/releases)
+- [Changelog](https://github.com/fleaflet/flutter_map/blob/master/CHANGELOG.md)
+- [Commits](https://github.com/fleaflet/flutter_map/compare/v8.3.2...v8.4.0)
+
+Updates `geocoding` from 5.0.1 to 5.1.0
+- [Commits](https://github.com/baseflow/flutter-geocoding/compare/geocoding_v5.0.1...geocoding_v5.1.0)
+
+Updates `geolocator` from 14.1.2 to 14.2.0
+- [Commits](https://github.com/baseflow/flutter-geolocator/compare/geolocator_v14.1.2...geolocator_v14.2.0)
+
+Updates `go_router` from 18.1.5 to 18.2.0
+- [Release notes](https://github.com/flutter/packages/releases)
+- [Commits](https://github.com/flutter/packages/commits/go_router-v18.2.0/packages)
+
+Updates `material_ui` from 1.12.0 to 1.13.0
+- [Release notes](https://github.com/flutter/packages/releases)
+- [Commits](https://github.com/flutter/packages/commits/material_ui-v1.13.0/packages)
+
+---
+updated-dependencies:
+- dependency-name: bloc_concurrency
+  dependency-version: 0.3.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: bloc_test
+  dependency-version: 10.0.2
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: flutter_bloc
+  dependency-version: 9.1.3
+  dependency-type: direct:production
+  update-type: version-update:semver-patch
+  dependency-group: pub-minor-patch
+- dependency-name: flutter_litert
+  dependency-version: 4.3.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+- dependency-name: flutter_map
+  dependency-version: 8.4.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+- dependency-name: geocoding
+  dependency-version: 5.1.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+- dependency-name: geolocator
+  dependency-version: 14.2.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+- dependency-name: go_router
+  dependency-version: 18.2.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+- dependency-name: material_ui
+  dependency-version: 1.13.0
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+  dependency-group: pub-minor-patch
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com> ([06eae50](https://github.com/swaiku/pigeon-finder/commit/06eae507b27c0d7bb72b60f595af5317236fd3b4))
+
+### 🔀 Other
+
+- Serialize a user's posts so the hourly limit cannot be raced
+
+Parallel inserts all counted the same posts and all passed the limit.
+Adds pgTAP tests for the rules guarding the data and the leaderboard:
+own folder only, no self-like, hidden at the 3rd report, hourly limit. ([01e9597](https://github.com/swaiku/pigeon-finder/commit/01e9597de8dc15c8e893b93b43bc63bace22ff1b))
+- Remove the unused MapPostModel and four unused dependencies
+
+MapPostModel was only read by its own test and its keys did not even match
+the database rows. The fake posts repository moves to the tests, its only
+users. Drops cupertino_icons, json_annotation, json_serializable and
+build_runner. ([b7aa1e1](https://github.com/swaiku/pigeon-finder/commit/b7aa1e13b8dea750c67c9093509e3c4c98c89d50))
+- Pin flutter_map to 8.3.2 (#70)
+
+flutter_map 8.4.0 (from #68) adds Marker.useDimensionsInMeters, which
+flutter_map_marker_cluster 8.2.2 does not implement, so the app no longer
+compiled. Pinned exactly so Dependabot cannot bump it back. ([a85563b](https://github.com/swaiku/pigeon-finder/commit/a85563b3ed969585594428c4269ea385a09bc270))
+
 ## v0.6.0 (07-12-2026)
 
 ### ✨ Features
