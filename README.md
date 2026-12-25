@@ -302,8 +302,7 @@ Example: `✨ Add like button on post detail`.
 CI (format, analyze, tests) runs on every PR and on pushes to
 `main` and `develop`. The debug APK build runs on pushes to `develop` and on
 PRs targeting `main` that do not come from `develop` (the release PR reuses the
-build of the push). Dependabot opens weekly dependency PRs against `develop`
-(minor/patch updates are auto-merged once CI is green).
+build of the push).
 
 ### Releasing
 
@@ -335,7 +334,6 @@ the debug key.
 | `ci.yml`                   | PR, push to `main`/`develop` | format, analyze, test (+ debug APK on `develop` pushes) |
 | `release.yml`              | push to `main`               | tag + build + GitHub Release         |
 | `dependency-review.yml`    | PR                           | blocks high-severity vulnerable deps |
-| `dependabot-automerge.yml` | Dependabot PRs               | auto-merge non-major updates         |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
